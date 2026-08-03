@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Arthur Braga Padilha">
+<title>Trinary Method v3.3 — Integrated Document</title>
+<style>
+:root{
+  --bg:#071117;--bg2:#0b1820;--card:#10232c;--card2:#142c36;--line:rgba(255,255,255,.11);
+  --text:#eef7f5;--muted:#9fb3b9;--pos:#5fd5ad;--neg:#ef806b;--unk:#f0c96c;--blue:#7db9ff;
+  --shadow:0 22px 70px rgba(0,0,0,.28);--radius:24px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);
+background:
+radial-gradient(circle at 8% 8%,rgba(95,213,173,.12),transparent 27rem),
+radial-gradient(circle at 90% 18%,rgba(125,185,255,.12),transparent 25rem),
+linear-gradient(180deg,var(--bg),#08141a 45%,#061016);
+line-height:1.65}
+a{color:inherit}.wrap{width:min(1180px,92vw);margin:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,17,23,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:850;letter-spacing:.04em}.brand span{color:var(--unk)}
+.navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.navlinks a{text-decoration:none;color:var(--muted);font-size:.93rem}
+.navlinks a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.82rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--text);font-weight:760;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+.btn.primary{background:linear-gradient(135deg,var(--pos),#7db9ff);color:#041116;border:0}
+.btn.warning{background:linear-gradient(135deg,var(--unk),#e89b5f);color:#1a1004;border:0}
+.hero{padding:88px 0 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:38px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;color:var(--pos);font-weight:850;font-size:.76rem}
+h1{font-size:clamp(3rem,7vw,6.2rem);line-height:.96;margin:.35rem 0 1.3rem;letter-spacing:-.055em}
+h1 em{font-style:normal;color:var(--unk)}
+.lead{font-size:clamp(1.08rem,2.1vw,1.35rem);color:#c9d8dc;max-width:760px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.meta{margin-top:28px;color:var(--muted);font-size:.94rem}
+.hero-card,.card{border:1px solid var(--line);background:linear-gradient(155deg,rgba(20,44,54,.92),rgba(11,25,33,.91));box-shadow:var(--shadow);border-radius:var(--radius)}
+.hero-card{padding:28px;position:relative;overflow:hidden}
+.hero-card:before{content:"";position:absolute;inset:-30% auto auto -20%;width:240px;height:240px;border-radius:50%;background:rgba(240,201,108,.12);filter:blur(4px)}
+.triad{position:relative;display:grid;gap:14px}
+.state{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;padding:14px;border-radius:17px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.symbol{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:1.4rem;font-weight:900}
+.symbol.pos{background:rgba(95,213,173,.15);color:var(--pos)}.symbol.unk{background:rgba(240,201,108,.15);color:var(--unk)}.symbol.neg{background:rgba(239,128,107,.15);color:var(--neg)}
+section{padding:58px 0}.section-head{max-width:800px;margin-bottom:30px}.section-head h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.05;margin:.4rem 0}
+.section-head p{color:var(--muted)}
+.grid{display:grid;gap:18px}.grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{padding:25px}.card h3{margin-top:0}.card p:last-child{margin-bottom:0}.muted{color:var(--muted)}
+.claim{padding:28px;border-left:4px solid var(--unk);background:rgba(240,201,108,.07);border-radius:0 20px 20px 0;font-size:1.12rem}
+.formula{font-family:"Times New Roman",serif;font-size:1.16rem;padding:18px 20px;border-radius:16px;background:#09171e;border:1px solid var(--line);overflow:auto;margin:13px 0}
+.formula b{font-family:Inter,system-ui,sans-serif;color:var(--blue)}
+.math-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.badge{display:inline-block;padding:.28rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.78rem}
+.test{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start}
+.controls label{display:block;margin:.75rem 0 .28rem;color:var(--muted);font-size:.9rem}
+input[type=range]{width:100%}.result{font-size:3rem;font-weight:900;letter-spacing:-.05em}
+.result.pos{color:var(--pos)}.result.neg{color:var(--neg)}.result.unk{color:var(--unk)}
+.meter{height:14px;border-radius:999px;background:linear-gradient(90deg,var(--neg),var(--unk) 50%,var(--pos));position:relative;margin:20px 0}
+.pointer{position:absolute;top:-7px;width:4px;height:28px;background:white;border-radius:2px;box-shadow:0 0 0 4px rgba(255,255,255,.16)}
+.apps .card{min-height:220px}.icon{font-size:1.8rem}
+.compare-panel{display:none;margin-top:22px}.compare-panel.open{display:block}
+.table-wrap{overflow:auto;border-radius:18px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;min-width:760px;background:rgba(6,16,22,.5)}
+th,td{padding:15px 17px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}
+td:nth-child(2){color:#ffd5cd}td:nth-child(3){color:#bff4df}
+.biblio{counter-reset:ref}.ref{position:relative;padding-left:42px}.ref:before{counter-increment:ref;content:counter(ref);position:absolute;left:0;top:2px;width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:rgba(125,185,255,.12);color:var(--blue);font-weight:800}
+.ref a{color:var(--blue);text-decoration:none}.ref a:hover{text-decoration:underline}
+.verdict{display:grid;grid-template-columns:.75fr 1.25fr;gap:20px;align-items:stretch}.scorebox{display:grid;place-items:center;text-align:center}
+.score{font-size:4.7rem;font-weight:900;color:var(--unk);line-height:1}.score small{font-size:1rem;color:var(--muted);display:block;letter-spacing:.04em;margin-top:9px}
+footer{padding:48px 0 64px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:900px){.hero,.grid.three,.grid.two,.math-grid,.test,.verdict{grid-template-columns:1fr}.navlinks a:not(.btn){display:none}.hero{padding-top:58px}h1{font-size:3.8rem}}
+@media(max-width:520px){.wrap{width:min(94vw,1180px)}.hero-actions .btn{width:100%}.card{padding:20px}.nav{min-height:62px}}
+
+
+/* Stable internal navigation */
+body{overflow-x:hidden}
+button{font:inherit}
+.view-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.view-nav .btn.active{background:linear-gradient(135deg,var(--pos),#7db9ff);color:#041116;border-color:transparent}
+.app-view{display:none;opacity:0;transform:translateX(24px);transition:opacity .38s ease,transform .38s ease}
+.app-view.active{display:block}
+.app-view.entering{opacity:1;transform:translateX(0)}
+#lab-view{padding:32px 0 54px}
+.lab-frame-shell{width:min(1400px,96vw);margin:auto;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#071117;box-shadow:var(--shadow)}
+.lab-frame{display:block;width:100%;height:calc(100vh - 120px);min-height:780px;border:0;background:#071117}
+.screen-intro{width:min(1180px,92vw);margin:0 auto 22px}
+body.switching{overflow:hidden}
+@media(max-width:720px){
+ .view-nav{gap:7px}
+ .view-nav .btn{padding:.62rem .75rem;font-size:.82rem}
+ .lab-frame{height:calc(100vh - 105px);min-height:680px}
+}
+
+
+@media (max-width: 768px){
+  section{padding:28px 0 !important;}
+  .hero{padding:36px 0 24px !important;gap:20px !important;}
+  .section-head{margin-bottom:16px !important;}
+  .card{margin-bottom:10px;}
+  .grid,.grid.two,.grid.three,.math-grid,.test,.verdict{gap:12px !important;}
+  .hero-actions{margin-top:16px !important;}
+  .meta{margin-top:14px !important;}
+  h1{margin:.25rem 0 .8rem !important;}
+  p{margin:.55rem 0;}
+}
+
+
+html,body{min-height:100%}
+main{min-height:70vh}
+.app-view{display:none!important;opacity:0;transform:translateY(12px)}
+.app-view.is-active{display:block!important;animation:viewIn .35s ease forwards}
+@keyframes viewIn{to{opacity:1;transform:none}}
+.view-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.view-nav .btn.active{background:linear-gradient(135deg,var(--pos),var(--blue));color:#041116;border-color:transparent}
+.benchmark-layout,.paper-shell{width:min(1180px,92vw);margin:0 auto;padding:42px 0 56px}
+.bench-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.kpi,.result-card,.control-box{padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035)}
+.kpi span,.caption{display:block;color:var(--muted);font-size:.82rem}
+.kpi strong,.value{display:block;font-size:1.7rem;margin-top:3px}
+.experiment{margin:18px 0}
+.exp-controls,.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.control-box label{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.88rem}
+.control-box input{width:100%;margin-top:10px}
+.answer-box{margin-top:14px;padding:16px 18px;border-left:4px solid var(--pos);background:rgba(95,213,173,.065);border-radius:0 14px 14px 0}
+.paper-title{padding:20px 0 28px}.paper-title h1{font-size:clamp(2.2rem,5vw,4rem)}
+.paper-section{padding:22px 0;border-top:1px solid var(--line)}
+#lab-view{padding:28px 0 48px}
+@media(max-width:900px){.bench-summary{grid-template-columns:repeat(2,1fr)}.exp-controls,.result-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.benchmark-layout,.paper-shell{width:min(95vw,1180px);padding:24px 0 30px}.bench-summary{gap:8px}.kpi,.result-card,.control-box{padding:12px}.kpi strong,.value{font-size:1.35rem}}
+
+
+.scientific-paper{max-width:1080px}
+.scientific-paper h3{margin-top:1.6rem;color:#dceced}
+.scientific-paper pre{overflow:auto;padding:20px;border-radius:18px;border:1px solid var(--line);background:#041016;line-height:1.55;font-size:.88rem;white-space:pre}
+.scientific-paper code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+.scientific-paper p code{padding:.12rem .36rem;border-radius:6px;background:rgba(255,255,255,.07)}
+.scientific-table td:nth-child(2),.scientific-table td:nth-child(3){color:inherit}
+.scientific-table td:last-child{color:#bff4df}
+.compare-panel.open{animation:compareOpen .35s ease both}
+@keyframes compareOpen{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media(max-width:600px){
+ .scientific-paper pre{padding:14px;font-size:.76rem}
+ .scientific-paper .formula{font-size:.9rem;overflow:auto}
+}
+
+
+/* efeitos adicionais v3 */
+:root{--glow:0 0 55px rgba(95,213,173,.14)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 72%);z-index:-1}
+.hero-card,.card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}.card:hover,.hero-card:hover{transform:translateY(-4px);border-color:rgba(95,213,173,.28);box-shadow:var(--shadow),var(--glow)}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}.reveal.visible{opacity:1;transform:none}
+.codebox{position:relative}.codebox pre{max-height:560px;overflow:auto;background:#041016;border:1px solid var(--line);border-radius:18px;padding:22px;font-size:.82rem;line-height:1.55;white-space:pre}.copy{position:absolute;right:14px;top:14px;z-index:2}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi-strip .card strong{font-size:1.8rem;display:block;color:var(--pos)}
+.lab-frame{height:calc(100vh - 100px);min-height:820px}.formula-stack{display:grid;gap:10px}.formula-stack .formula{margin:0}
+.pulse{animation:pulse 3s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(95,213,173,0),0 0 55px rgba(95,213,173,.22)}}
+@media(max-width:900px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}
+
+/* melhorias v4 */
+.author-line{color:var(--muted);margin-top:18px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.tri-orbit{height:170px;position:relative;display:grid;place-items:center}.orb{position:absolute;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:900;box-shadow:0 0 35px currentColor;animation:floatOrb 5s ease-in-out infinite}.orb.pos{color:var(--pos);transform:translate(-86px,34px)}.orb.neg{color:var(--neg);transform:translate(86px,34px);animation-delay:-1.6s}.orb.unk{color:var(--zero);transform:translateY(-50px);animation-delay:-3.2s}@keyframes floatOrb{50%{margin-top:-12px;filter:brightness(1.2)}}
+.wb-grid{display:grid;gap:24px}.experiment{padding:26px}.experiment-head{display:flex;justify-content:space-between;gap:18px}.exp-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.exp-controls label{display:grid;gap:8px;background:rgba(255,255,255,.035);border:1px solid var(--line);padding:14px;border-radius:14px}.exp-controls input{width:100%}.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.result-card{background:#071117;border:1px solid var(--line);border-radius:15px;padding:15px}.result-card span{display:block;color:var(--muted);font-size:.78rem}.result-card strong{display:block;font-size:1.55rem;color:var(--pos);margin-top:4px}.answer-box{border-left:4px solid var(--accent);background:rgba(122,168,255,.07);padding:16px;border-radius:0 14px 14px 0;margin-top:16px}.lab-frame-shell{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#071117;box-shadow:var(--shadow)}
+@media(max-width:850px){.exp-controls,.result-grid{grid-template-columns:1fr}.navlinks{overflow-x:auto;justify-content:flex-start}.tri-orbit{height:145px}}
+
+
+/* v5 — mobile containment and responsive Workbenches */
+.app-view,.wrap,.wb-grid,.experiment,.exp-controls,.result-grid,.table-wrap{min-width:0;max-width:100%}
+.wb-grid{overflow:hidden}
+.experiment{overflow:hidden}
+.exp-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.exp-controls label{min-width:0;overflow-wrap:anywhere}
+.exp-controls input[type="range"]{display:block;width:100%;max-width:100%;margin-top:8px}
+.result-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.result-card{min-width:0;overflow:hidden}
+.result-card strong{font-size:clamp(1.15rem,4vw,1.8rem);overflow-wrap:anywhere}
+.table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.scientific-table{width:100%;min-width:720px}
+.lab-frame-shell{max-width:100%;overflow:hidden}
+.lab-frame{display:block;width:100%;max-width:100%}
+@media(max-width:760px){
+ .screen-intro{padding-inline:2px}
+ .wb-grid{display:block}
+ .experiment{margin-bottom:16px;padding:18px}
+ .exp-controls{grid-template-columns:1fr}
+ .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scientific-table{min-width:650px;font-size:.84rem}
+ .table-wrap:after{content:"Deslize horizontalmente para ver todas as colunas";display:block;padding:8px 12px;color:var(--muted);font-size:.72rem;text-align:center}
+}
+@media(max-width:430px){
+ .result-grid{grid-template-columns:1fr}
+ .experiment{padding:15px}
+ .scientific-table{min-width:610px}
+}
+.test-status{display:inline-flex;padding:.3rem .55rem;border-radius:999px;font-weight:800;font-size:.78rem}.test-status.good{background:rgba(61,220,151,.14);color:#65e4aa}.test-status.bad{background:rgba(255,95,109,.14);color:#ff8792}.scientific-table code{white-space:normal;overflow-wrap:anywhere;font-size:.75rem}@media(max-width:720px){#validation-view .scientific-table{min-width:760px}#validation-view .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.log{list-style:none;margin:10px 0 0;padding:0}
+.log li{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.meter{height:10px;background:#09171e;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.meter div{height:100%;background:var(--pos);transition:width .3s ease}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.86rem}
+.controls input[type=number],.controls select{background:#0d171d;color:var(--text);
+  border:1px solid var(--line);border-radius:8px;padding:.4rem .55rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.84rem;margin-top:10px}
+.meta b{color:var(--text)}
+.author-line{color:var(--muted);font-size:.9rem;margin-top:16px}
+.result{margin-top:10px}
+
+/* ======= width and touch safeguards (mobile) — Arthur Braga Padilha ======= */
+html,body{max-width:100%;overflow-x:clip}
+*,*::before,*::after{min-width:0}
+.wrap,.card,.grid,.experiment,.result,.controls,.meta,.app-view,section,div{max-width:100%}
+.table-wrap{max-width:100%;-webkit-overflow-scrolling:touch}
+.scientific-table{min-width:600px}
+.codebox pre,.formula,pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.codebox pre{white-space:pre;word-break:normal}
+.controls{gap:8px}
+.controls label{flex:1 1 auto;min-width:140px}
+.controls input[type=range]{max-width:120px}
+canvas{max-width:100%;height:auto}
+.btn{-webkit-tap-highlight-color:rgba(95,213,173,.25);touch-action:manipulation}
+button,select,input{font-size:16px}
+@media(max-width:720px){
+  .wrap{width:min(94vw,1180px)}
+  .exp-controls{grid-template-columns:1fr!important}
+  .grid.two,.grid.three,.grid.four,.kpi-strip{grid-template-columns:1fr!important}
+  .scientific-table{min-width:520px;font-size:.82rem}
+  #validation-view .scientific-table{min-width:520px!important}
+  .navlinks{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;scrollbar-width:none}
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks .btn{flex:0 0 auto;padding:.6rem .8rem;font-size:.86rem}
+  .controls{flex-direction:column;align-items:stretch}
+  .controls label{width:100%;justify-content:space-between}
+  .controls .btn{width:100%}
+  .controls input[type=range]{max-width:none;flex:1}
+  h1{font-size:2.2rem!important}
+  .hero{padding:44px 0 30px}
+  .codebox pre{font-size:.72rem;padding:14px}
+  .formula{font-size:.95rem;padding:14px}
+  .meta{gap:4px 12px;font-size:.8rem}
+}
+@media(max-width:430px){
+  .scientific-table{min-width:440px;font-size:.76rem}
+  .placar,.mentes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav"><div class="brand">TRINARY <span>METHOD</span></div>
+<div class="navlinks view-nav">
+<button type="button" class="btn active" data-target="presentation-view">The Method</button>
+<button type="button" class="btn" data-target="math-view">Mathematics</button>
+<button type="button" class="btn" data-target="api-view">API</button>
+<button type="button" class="btn" data-target="docs-view">Documentation</button>
+<button type="button" class="btn" data-target="benchmarks-view">Workbenches</button>
+<button type="button" class="btn" data-target="workbench-view">Decision</button>
+<button type="button" class="btn" data-target="bia-view">Bia vs Tria</button>
+<button type="button" class="btn" data-target="lab-view">Rat Maze</button>
+<button type="button" class="btn" data-target="validation-view">Validation</button>
+</div></div></nav><main>
+
+<!-- ============================ THE METHOD ============================ -->
+<section class="app-view is-active" id="presentation-view">
+<section class="wrap hero">
+<div>
+<div class="eyebrow">Scientific presentation · version 3.3</div>
+<h1>The <em>Trinary</em> Method</h1>
+<p class="lead"><strong>A methodology for deciding without confusing absence of information with
+evidence against.</strong> Instead of forcing every question to end in yes or no, the method
+keeps a first-class third state — <b>U?</b> — and treats abstention as a legitimate, auditable,
+actionable outcome.</p>
+<div class="hero-actions">
+<button type="button" class="btn primary" data-goto="bia-view">See Bia vs Tria</button>
+<button type="button" class="btn" data-goto="math-view">Mathematical formulation</button>
+<button type="button" class="btn" data-goto="api-view">Use the API</button>
+</div>
+<p class="author-line">Author: <strong>Arthur Braga Padilha</strong> · version 3.3 · July 28, 2026</p>
+</div>
+<div class="hero-card card">
+<div class="triad">
+<div class="state"><span class="symbol" style="color:var(--pos)">+</span><b>POSITIVE</b>
+<small>sufficient direction in favor</small></div>
+<div class="state"><span class="symbol" style="color:var(--unk)">U?</span><b>ABSTENTION</b>
+<small>ignorance, conflict, or weak direction</small></div>
+<div class="state"><span class="symbol" style="color:var(--neg)">−</span><b>NEGATIVE</b>
+<small>sufficient direction against</small></div>
+</div>
+<p class="lead" style="font-size:.95rem;margin-top:14px">U? is not a failure of the method: it is
+the correct answer when the evidentiary base does not warrant a conclusion. And it always comes
+with a diagnosis — the method states <em>which</em> of the three reasons produced it.</p>
+</div>
+</section>
+
+<section class="wrap">
+<div class="section-head"><div><p class="eyebrow">The problem</p>
+<h2>Systems that always answer hide when they don't know</h2></div></div>
+<p class="lead">A binary classifier forced to decide always decides — even when the data
+supports no decision at all. The error doesn't show up as an error: it shows up as a plausible
+answer. It's the hardest class of failure to detect, because the system keeps working.</p>
+<div class="grid three">
+<div class="card"><h3>Absence is not denial</h3><p>Not having evidence in favor is different
+from having evidence against. A two-state system collapses both cases into the same symbol and
+loses the distinction exactly when it matters most.</p></div>
+<div class="card"><h3>Conflict is not a tie</h3><p>Twelve strong facts in open war and no
+information at all produce the same null resultant — but call for opposite actions. In the
+first case you should question the framing; in the second, go find data.</p></div>
+<div class="card"><h3>Repetition is not corroboration</h3><p>The same source cited across three
+channels is not three witnesses. Without a dependency model, an echo becomes consensus, and a
+consensus becomes unwarranted certainty.</p></div>
+</div>
+</section>
+
+<section class="wrap">
+<div class="section-head"><div><p class="eyebrow">The proposal</p>
+<h2>Three masses, three states, one agenda</h2></div></div>
+<div class="grid two">
+<div class="card"><h3>P–N–U vector</h3><p>Every evaluation returns three masses that sum to
+exactly 1: <b>P</b> (support), <b>N</b> (opposition), and <b>U</b> (ignorance). Direction
+<b>D = P − N</b> decides the sign; mass <b>U</b> decides whether there's a basis for deciding
+at all. No information is discarded along the way.</p></div>
+<div class="card"><h3>Dependency grouping</h3><p>Evidence sharing a common origin enters the
+same group and forms a single voice. The group weight is Σw²/Σw, which does not grow with
+repetition — citing the same source five times produces exactly the same result as citing it
+once.</p></div>
+<div class="card"><h3>Reach ceiling</h3><p>Before any analysis, the method declares the maximum
+that evidentiary base can possibly produce. If the ceiling never reaches the decision
+threshold, it says so — instead of returning indefinite indecision forever.</p></div>
+<div class="card"><h3>Investigation agenda</h3><p>Each voice receives a <b>gain</b>: how much the
+resultant would move if that piece of evidence were pushed to its epistemic limit. It's the
+queue of what to investigate next, ranked by impact.</p></div>
+</div>
+</section>
+
+<section class="wrap">
+<div class="section-head"><div><p class="eyebrow">What changed in 3.3</p>
+<h2>Two gates, recalibrated to the break-even point</h2></div></div>
+<p class="lead">Version 3.2 decided with 70.93% precision. The lab's own cost function requires
+78.3% for deciding to pay off. 3.3 doesn't touch the core: it moves two gates to that frontier.</p>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Parameter</th><th>v3.2</th><th>v3.3</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>Direction floor |D|</td><td>0.08</td><td><b style="color:var(--pos)">0.20</b></td>
+<td>Requires sharper direction before leaving U?</td></tr>
+<tr><td>Ignorance gate U</td><td>0.75</td><td><b style="color:var(--pos)">0.68</b></td>
+<td>Declares ignorance sooner</td></tr>
+<tr><td>P–N–U core</td><td colspan="2" style="text-align:center">identical</td>
+<td>No mathematical change</td></tr>
+</tbody></table></div>
+<div class="kpi-strip" style="margin-top:20px">
+<div class="card"><strong>+49.8%</strong><span>Holdout score</span></div>
+<div class="card"><strong>+11.14</strong><span>pp of adequacy</span></div>
+<div class="card"><strong>+6.70</strong><span>pp of precision</span></div>
+<div class="card"><strong>2</strong><span>Parameters changed</span></div>
+</div>
+</section>
+</section>
+
+<!-- ============================ MATHEMATICS ============================ -->
+<section class="app-view" id="math-view">
+<section class="wrap" style="padding-top:38px">
+<div class="section-head"><div><p class="eyebrow">Formulation</p>
+<h2>Core mathematics v3.3</h2></div><span class="badge">Arthur Braga Padilha</span></div>
+
+<h3>1 · Input</h3>
+<p>Each piece of evidence <i>e</i> declares value, reliability, discrimination, and dependency group.</p>
+<div class="formula">
+e = ( x , r , d , g )<br><br>
+x ∈ [−0.95 ; +0.95] &nbsp;&nbsp; <b>signed value</b> — sign indicates direction, magnitude indicates strength<br>
+r ∈ [0 ; 1] &nbsp;&nbsp; source <b>reliability</b><br>
+d ∈ [0 ; 1] &nbsp;&nbsp; <b>discrimination</b> — how much the evidence separates the hypotheses<br>
+g &nbsp;&nbsp; <b>dependency group</b> — evidence from the same origin shares g<br><br>
+w = r · d &nbsp;&nbsp; <b>evidence weight</b>
+</div>
+
+<h3>2 · Dependency grouping</h3>
+<p>Each group collapses into a single voice. The effective weight Σw²/Σw is constant for
+evidence of equal weight — that's what makes repetition harmless.</p>
+<div class="formula">
+x<sub>g</sub> = Σ(w · x) / Σw &nbsp;&nbsp; <b>voice value</b><br>
+q<sub>g</sub> = Σw² / Σw &nbsp;&nbsp; <b>effective voice weight</b><br><br>
+p<sub>g</sub> = q<sub>g</sub> · max(x<sub>g</sub>, 0)<br>
+n<sub>g</sub> = q<sub>g</sub> · max(−x<sub>g</sub>, 0)<br>
+u<sub>g</sub> = 1 − p<sub>g</sub> − n<sub>g</sub>
+</div>
+
+<h3>3 · P–N–U vector</h3>
+<p>The three masses are averages across voices and sum to exactly 1, by construction.</p>
+<div class="formula">
+<b>P</b> = mean(p<sub>g</sub>) &nbsp;&nbsp; <b>N</b> = mean(n<sub>g</sub>) &nbsp;&nbsp; <b>U</b> = mean(u<sub>g</sub>)<br><br>
+<b>P + N + U = 1</b> &nbsp;&nbsp;<span style="color:var(--muted)">verified invariant</span><br><br>
+<b>D = P − N</b> &nbsp;&nbsp; direction &nbsp;&nbsp;&nbsp; <b>C</b> = 2·min(P,N) / (P+N) &nbsp;&nbsp; conflict
+</div>
+
+<h3>4 · Sufficiency and resultant</h3>
+<div class="formula">
+n<sub>eff</sub> = (Σq<sub>g</sub>)² / Σq<sub>g</sub>² &nbsp;&nbsp; <b>effective number of voices</b><br>
+<b>S</b> = (1 − e<sup>−n<sub>eff</sub>/τ</sup>) · coverage &nbsp;&nbsp; τ = 3.2<br><br>
+<b>Q</b> = (1 − U)(1 − C)(0.55 + 0.45·S)<br>
+<b>R</b> = clamp( D · (0.55 + 0.45·Q) , ±0.95 )
+</div>
+<p class="lead" style="font-size:.95rem">The ±0.95 ceiling is not a technical limit: it is the
+claim that no knowledge is entirely true. It is asymptotic — only infinite evidence would
+reach it.</p>
+
+<h3>5 · Decision gates</h3>
+<div class="formula">
+if &nbsp; U ≥ 0.68 &nbsp;&nbsp;→&nbsp; <b>U?</b> ignorance<br>
+else if &nbsp; (P ≥ 0.28 ∧ N ≥ 0.28 ∧ |D| ≤ 0.12) ∨ (C ≥ 0.45 ∧ P+N ≥ 0.30 ∧ n<sub>eff</sub> ≥ 6) &nbsp;→&nbsp; <b>U?</b> conflict<br>
+else if &nbsp; |D| &lt; 0.20 &nbsp;&nbsp;→&nbsp; <b>U?</b> insufficient direction<br>
+else &nbsp;&nbsp;→&nbsp; <b>POSITIVE</b> if D &gt; 0, <b>NEGATIVE</b> if D &lt; 0
+</div>
+
+<h3>5b · Calibration variants — v3.4</h3>
+<p>The interactive workbench table (<b>Decision</b> tab) offers three ready-made calibrations.
+None of them is mathematically required — all three are engineering choices, tested against
+the same protocols and documented in the book (Part VII, Chapter 8).</p>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Parameter</th><th>v3.3 Standard</th><th>v3.4 Medium</th><th>v3.4 Advanced</th></tr></thead>
+<tbody>
+<tr><td>direction floor</td><td>0.20</td><td>0.18</td><td>0.26</td></tr>
+<tr><td>ignorance limit</td><td>0.68</td><td>0.69</td><td>0.67</td></tr>
+<tr><td>conflict limit</td><td>0.45</td><td>0.33</td><td>0.29</td></tr>
+<tr><td>τ</td><td>3.20</td><td>3.30</td><td>2.62</td></tr>
+<tr><td>damping floor</td><td>0.55</td><td>0.66</td><td>0.67</td></tr>
+</tbody></table></div>
+<p class="lead" style="font-size:.95rem">v3.4 Medium decides a bit earlier and preserves more of
+the raw direction; v3.4 Advanced is more conservative — higher direction floor, decides less
+often, errs less often. In internal protocols, v3.3 Standard remains the best overall balance;
+in the stricter external benchmark, the conservative variant generalized better than the others.</p>
+
+<h3>6 · Why 0.20 and 0.68</h3>
+<p>The gates weren't chosen by taste. The lab's own cost function alone defines when deciding
+pays off: a correct call is worth +100, an error costs 170 on average, a useful abstention
+yields 41.5 on average.</p>
+<div class="formula">
+deciding pays off if &nbsp; 100·p − 170·(1 − p) &nbsp;&gt;&nbsp; 52 − 10.5<br>
+270·p &gt; 211.5 &nbsp;&nbsp;⇒&nbsp;&nbsp; <b>p &gt; 0.783</b><br><br>
+<span style="color:var(--neg)">v3.2 precision when deciding &nbsp; 70.93% — below break-even</span><br>
+<span style="color:var(--pos)">v3.3 precision when deciding &nbsp; 77.63% — at break-even</span>
+</div>
+<p class="lead" style="font-size:.95rem">v3.2 decided in situations where its own scoring
+preferred abstention. The adjustment is a <b>calibration correction</b>, not a reformulation —
+and so it needs no new mathematics to defend it.</p>
+
+<h3>7 · Reach ceiling</h3>
+<p>Declared before analysis. It prevents the unreachable-threshold class of error, in which a
+system never fires a decision branch because regularization made it mathematically impossible.</p>
+<div class="formula">
+ceiling = 0.95 · mass<sub>max</sub> / n<sub>voices</sub><br><br>
+if &nbsp; ceiling &lt; threshold &nbsp;&nbsp;→&nbsp; the base can <b>never</b> reach a conclusion, and the method says so
+</div>
+</section>
+</section>
+
+<!-- ============================ API ============================ -->
+<section class="app-view" id="api-view">
+<section class="wrap" style="padding-top:38px">
+<div class="section-head"><div><p class="eyebrow">Reference implementation</p>
+<h2>Trinary Method API v3.3</h2></div><span class="badge">Arthur Braga Padilha</span></div>
+<p class="lead">This is the actual engine behind this page: the three workbenches, the Bia vs
+Tria lab, and the Rat Maze all call exactly this implementation. Copying the block below is all
+you need to use the method in any JavaScript project.</p>
+
+<div class="grid three" style="margin-bottom:18px">
+<div class="card"><h3>No dependencies</h3><p>Pure JavaScript, works in the browser and in
+Node. No external libraries.</p></div>
+<div class="card"><h3>Deterministic</h3><p>The same input always returns the same output.
+Invariant to the order of the evidence.</p></div>
+<div class="card"><h3>Auditable</h3><p>Returns the three masses, the conflict, the sufficiency,
+the reach ceiling, and the investigation agenda.</p></div>
+</div>
+
+<div class="codebox"><button type="button" class="btn copy" data-acao="copiarAPI">Copy</button>
+<pre id="apiCode">/* =====================================================================
+   MÉTODO TRINÁRIO — API de referência, versão 3.3
+   Autor: Arthur Braga Padilha
+   ---------------------------------------------------------------------
+   Núcleo vetorial P–N–U com agrupamento de dependência, portões de
+   decisão recalibrados e estado E? de primeira classe.
+   ===================================================================== */
+const TrinarioV33 = (function () {
+  "use strict";
+  const AUTOR = "Arthur Braga Padilha";
+  const VERSAO = "3.3";
+
+  /* Portões de decisão — calibrados até o ponto de equilíbrio da função
+     de custo (ver §Matemática). Alterá-los muda quando o método decide,
+     nunca o que ele calcula. */
+  const PORTOES = Object.freeze({
+    pisoDirecao: 0.20,      /* |D| mínimo para sair do E? */
+    limiteIgnorancia: 0.68, /* U a partir do qual declara desconhecimento */
+    limiteConflito: 0.45,   /* C a partir do qual declara conflito */
+    tau: 3.2,               /* escala de suficiência */
+    teto: 0.95              /* nenhum conhecimento é 100% verdadeiro */
+  });
+
+  const PORTOES_V32 = Object.freeze({
+    pisoDirecao: 0.08, limiteIgnorancia: 0.75, limiteConflito: 0.45,
+    tau: 3.2, teto: 0.95
+  });
+
+  /* v3.4 Medium (“equilibrada”) — troca um pouco de piso por suficiencia mais rapida */
+  const PORTOES_V34_MEDIUM = Object.freeze({
+    pisoDirecao: 0.18, limiteIgnorancia: 0.69, limiteConflito: 0.33,
+    tau: 3.3, teto: 0.95, amortecimentoPiso: 0.66
+  });
+
+  /* v3.4 Advanced (“conservadora”) — piso mais alto, decide menos, erra menos */
+  const PORTOES_V34_ADVANCED = Object.freeze({
+    pisoDirecao: 0.26, limiteIgnorancia: 0.67, limiteConflito: 0.29,
+    tau: 2.62, teto: 0.95, amortecimentoPiso: 0.67
+  });
+
+  const limitar = (v, a, b) =&gt; Math.max(a, Math.min(b, v));
+
+  /* -------------------------------------------------------------------
+     normalizar(e) — aceita evidência em duas formas equivalentes:
+       {valor: -0.95..0.95, ...}            forma direta
+       {direcao: ±1, forca: 0..0.95, ...}   forma decomposta
+     Campos opcionais: confiabilidade (0..1), discriminacao (0..1),
+     grupo (string) e fonte (string).
+     ------------------------------------------------------------------- */
+  function normalizar(e) {
+    const conf = e.confiabilidade === undefined ? 1 : limitar(e.confiabilidade, 0, 1);
+    const disc = e.discriminacao === undefined ? 1 : limitar(e.discriminacao, 0, 1);
+    let valor;
+    if (e.valor !== undefined) valor = e.valor;
+    else valor = (e.direcao &gt;= 0 ? 1 : -1) * Math.abs(e.forca || 0);
+    return {
+      texto: e.texto || "",
+      fonte: e.fonte || "",
+      grupo: String(e.grupo !== undefined ? e.grupo : (e.fonte || Math.random())),
+      valor: limitar(valor, -PORTOES.teto, PORTOES.teto),
+      confiabilidade: conf,
+      discriminacao: disc,
+      peso: limitar(conf * disc, 0, 1)
+    };
+  }
+
+  /* -------------------------------------------------------------------
+     julgar(evidencias, opcoes) — avaliação completa.
+     Devolve { P, N, U, D, C, S, R, nEff, decisao, diagnostico, grupos,
+               teto, agenda }
+     decisao ∈ { 1, 0, -1 }   sendo 0 o estado E?
+     ------------------------------------------------------------------- */
+  function julgar(evidencias, opcoes) {
+    const op = Object.assign({}, PORTOES, opcoes || {});
+    const evs = (evidencias || []).map(normalizar);
+
+    if (!evs.length) {
+      return {
+        P: 0, N: 0, U: 1, D: 0, C: 0, S: 0, R: 0, nEff: 0, teto: 0,
+        decisao: 0, diagnostico: "E? — ausência total de evidência",
+        grupos: [], agenda: [], autor: AUTOR, versao: VERSAO
+      };
+    }
+
+    /* 1. agrupamento de dependência: evidências do mesmo grupo formam
+          uma única voz. Repetir a mesma fonte não infla a conclusão. */
+    const mapa = new Map();
+    for (const e of evs) {
+      if (!mapa.has(e.grupo)) mapa.set(e.grupo, []);
+      mapa.get(e.grupo).push(e);
+    }
+    const grupos = [];
+    for (const [nome, itens] of mapa) {
+      let sw = 0, swx = 0, sw2 = 0;
+      for (const e of itens) { sw += e.peso; swx += e.peso * e.valor; sw2 += e.peso * e.peso; }
+      const x = sw ? swx / sw : 0;         /* valor médio ponderado do grupo */
+      const q = sw ? sw2 / sw : 0;         /* peso efetivo: imune à repetição */
+      grupos.push({
+        nome, n: itens.length, x, q,
+        p: q * Math.max(x, 0), n_: q * Math.max(-x, 0), u: 1 - q * Math.abs(x)
+      });
+    }
+
+    /* 2. vetor P–N–U: cada grupo é uma voz, P + N + U = 1 */
+    const media = k =&gt; grupos.reduce((a, g) =&gt; a + g[k], 0) / grupos.length;
+    const P = media("p"), N = media("n_"), U = media("u");
+    const D = P - N;
+
+    /* 3. suficiência e conflito */
+    const sq = grupos.reduce((a, g) =&gt; a + g.q, 0);
+    const sq2 = grupos.reduce((a, g) =&gt; a + g.q * g.q, 0);
+    const nEff = sq2 ? (sq * sq) / sq2 : 0;   /* número efetivo de vozes */
+    const cobertura = limitar(grupos.length / Math.max(3, op.minimoVozes || 3), 0, 1);
+    const S = limitar((1 - Math.exp(-nEff / op.tau)) * cobertura, 0, 1);
+    const C = (P + N) &gt; 0 ? (2 * Math.min(P, N)) / (P + N) : 0;
+
+    /* 4. resultante reportada */
+    const amortPiso = op.amortecimentoPiso === undefined ? 0.55 : op.amortecimentoPiso;
+    const Q = limitar((1 - U) * (1 - C) * (amortPiso + (1 - amortPiso) * S), 0, 1);
+    const R = limitar(D * (amortPiso + (1 - amortPiso) * Q), -op.teto, op.teto);
+
+    /* 5. teto de alcance: máximo |R| que esta base pode produzir */
+    const massaMax = Math.max(
+      grupos.reduce((a, g) =&gt; a + (g.x &gt; 0 ? g.q : 0), 0),
+      grupos.reduce((a, g) =&gt; a + (g.x &lt; 0 ? g.q : 0), 0));
+    const teto = grupos.length ? op.teto * (massaMax / grupos.length) : 0;
+
+    /* 6. portões de decisão — v3.3 */
+    let decisao, diagnostico;
+    if (U &gt;= op.limiteIgnorancia) {
+      decisao = 0; diagnostico = "E? — desconhecimento";
+    } else if ((P &gt;= 0.28 &amp;&amp; N &gt;= 0.28 &amp;&amp; Math.abs(D) &lt;= 0.12) ||
+               (C &gt;= op.limiteConflito &amp;&amp; (P + N) &gt;= 0.30 &amp;&amp; nEff &gt;= 6)) {
+      decisao = 0; diagnostico = "E? — conflito";
+    } else if (Math.abs(D) &lt; op.pisoDirecao) {
+      decisao = 0; diagnostico = "E? — sem direção suficiente";
+    } else if (D &gt; 0) {
+      decisao = 1; diagnostico = "POSITIVO — direção suficiente";
+    } else {
+      decisao = -1; diagnostico = "NEGATIVO — direção suficiente";
+    }
+
+    /* 7. agenda de investigação: quanto R se moveria levando cada voz
+          ao seu limite epistemológico */
+    const agenda = grupos.map(g =&gt; {
+      const alvo = grupos.map(z =&gt; z.nome === g.nome
+        ? Object.assign({}, z, { x: (Math.sign(z.x) || 1) * op.teto,
+            p: z.q * Math.max((Math.sign(z.x) || 1) * op.teto, 0),
+            n_: z.q * Math.max(-(Math.sign(z.x) || 1) * op.teto, 0) })
+        : z);
+      const P2 = alvo.reduce((a, z) =&gt; a + z.p, 0) / alvo.length;
+      const N2 = alvo.reduce((a, z) =&gt; a + z.n_, 0) / alvo.length;
+      return { grupo: g.nome, vozes: g.n, valor: g.x, peso: g.q,
+               contribuicao: 100 * (g.p - g.n_) / grupos.length,
+               ganho: Math.abs((P2 - N2) - D) * 100 };
+    }).sort((a, b) =&gt; b.ganho - a.ganho);
+
+    return { P, N, U, D, C, S, Q, R, nEff, teto, decisao, diagnostico,
+             grupos, agenda, autor: AUTOR, versao: VERSAO };
+  }
+
+  /* -------------------------------------------------------------------
+     explicar(resultado) — texto legível do veredito
+     ------------------------------------------------------------------- */
+  function explicar(r) {
+    if (r.decisao === 0) {
+      if (r.diagnostico.indexOf("desconhecimento") &gt;= 0)
+        return "Não há base suficiente: a massa de ignorância (" +
+               r.U.toFixed(3) + ") supera o limite. Buscar mais evidência.";
+      if (r.diagnostico.indexOf("conflito") &gt;= 0)
+        return "As evidências se opõem de forma equilibrada (conflito " +
+               r.C.toFixed(3) + "). Investigar a origem da divergência.";
+      return "Há direção, mas fraca demais (|D| = " + Math.abs(r.D).toFixed(3) +
+             "). Buscar evidências que sustentem as premissas anteriores.";
+    }
+    return (r.decisao &gt; 0 ? "Tendência positiva" : "Tendência negativa") +
+           ": direção " + r.D.toFixed(3) + ", resultante " +
+           (100 * r.R).toFixed(2) + "%, alcance máximo " +
+           (100 * r.teto).toFixed(2) + "%.";
+  }
+
+  /* -------------------------------------------------------------------
+     alcancavel(evidencias, limiar) — a base pode chegar ao limiar?
+     Evita a classe de erro do limiar inalcançável.
+     ------------------------------------------------------------------- */
+  function alcancavel(evidencias, limiar) {
+    const r = julgar(evidencias);
+    return { teto: r.teto, limiar: limiar,
+             possivel: r.teto &gt;= limiar,
+             aviso: r.teto &lt; limiar
+               ? "Base incapaz de atingir o limiar: teto " +
+                 (100 * r.teto).toFixed(2) + "% &lt; " + (100 * limiar).toFixed(2) + "%."
+               : null };
+  }
+
+  return { julgar, explicar, alcancavel, normalizar,
+           PORTOES, PORTOES_V32, PORTOES_V34_MEDIUM, PORTOES_V34_ADVANCED, AUTOR, VERSAO };
+})();
+
+if (typeof module !== "undefined") module.exports = TrinarioV33;
+</pre></div>
+</section>
+</section>
+
+<!-- ============================ DOCUMENTATION ============================ -->
+<section class="app-view" id="docs-view">
+<section class="wrap" style="padding-top:38px">
+<div class="section-head"><div><p class="eyebrow">Code reference</p>
+<h2>API documentation v3.3</h2></div><span class="badge">Arthur Braga Padilha</span></div>
+
+<h3>Installation</h3>
+<div class="codebox"><pre>&lt;!-- browser --&gt;
+&lt;script src="trinario-v33.js"&gt;&lt;/script&gt;
+&lt;script&gt; const r = TrinarioV33.julgar(evidencias); &lt;/script&gt;
+
+// Node
+const TrinarioV33 = require("./trinario-v33.js");</pre></div>
+
+<h3>Evidence format</h3>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>valor</code></td><td>number −0.95 to 0.95</td><td>yes*</td>
+<td>Signed value. Sign is direction, magnitude is strength.</td></tr>
+<tr><td><code>direcao</code> + <code>forca</code></td><td>±1 and 0 to 0.95</td><td>yes*</td>
+<td>Decomposed form, alternative to <code>valor</code>.</td></tr>
+<tr><td><code>confiabilidade</code></td><td>number 0 to 1</td><td>no</td>
+<td>Trust in the source. Default 1.</td></tr>
+<tr><td><code>discriminacao</code></td><td>number 0 to 1</td><td>no</td>
+<td>How much the evidence separates the hypotheses. Default 1.</td></tr>
+<tr><td><code>grupo</code></td><td>text</td><td>no</td>
+<td>Dependency group. Evidence from the same origin should share it. Default: the source.</td></tr>
+<tr><td><code>fonte</code>, <code>texto</code></td><td>text</td><td>no</td>
+<td>Labels for auditing. Not used in the calculation.</td></tr>
+</tbody></table></div>
+<p class="lead" style="font-size:.92rem">* Provide <code>valor</code> <b>or</b> the
+<code>direcao</code>/<code>forca</code> pair.</p>
+
+<h3>Functions</h3>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Signature</th><th>Returns</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><code>julgar(evidencias, opcoes?)</code></td><td>result object</td>
+<td>Full evaluation. The main function.</td></tr>
+<tr><td><code>explicar(resultado)</code></td><td>text</td>
+<td>Human-readable verdict sentence, ready for logging or UI.</td></tr>
+<tr><td><code>alcancavel(evidencias, limiar)</code></td><td><code>{teto, possivel, aviso}</code></td>
+<td>Checks, before deciding, whether the base can reach the threshold.</td></tr>
+<tr><td><code>normalizar(evidencia)</code></td><td>canonical evidence</td>
+<td>Applies bounds and computes the weight. Used internally.</td></tr>
+</tbody></table></div>
+
+<h3>Result object</h3>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Field</th><th>Range</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>decisao</code></td><td>1, 0, −1</td>
+<td><b>1</b> positive · <b>0</b> is the U? state · <b>−1</b> negative</td></tr>
+<tr><td><code>diagnostico</code></td><td>text</td>
+<td>When U?, states which of the three reasons: ignorance, conflict, or insufficient direction</td></tr>
+<tr><td><code>P</code>, <code>N</code>, <code>U</code></td><td>0 to 1</td>
+<td>Masses of support, opposition, and ignorance. Always sum to 1.</td></tr>
+<tr><td><code>D</code></td><td>−1 to 1</td><td>Direction, P − N. Decides the sign.</td></tr>
+<tr><td><code>C</code></td><td>0 to 1</td><td>Conflict. 1 = balanced opposing masses.</td></tr>
+<tr><td><code>S</code></td><td>0 to 1</td><td>Sufficiency, grows with the effective number of voices.</td></tr>
+<tr><td><code>R</code></td><td>−0.95 to 0.95</td><td>Reported resultant, modulated by quality.</td></tr>
+<tr><td><code>nEff</code></td><td>≥ 0</td><td>Effective number of independent voices.</td></tr>
+<tr><td><code>teto</code></td><td>0 to 0.95</td><td>Maximum |R| this base can produce.</td></tr>
+<tr><td><code>grupos</code></td><td>list</td><td>Each voice with value, effective weight, and evidence count.</td></tr>
+<tr><td><code>agenda</code></td><td>list</td><td>Voices ranked by potential investigation gain.</td></tr>
+</tbody></table></div>
+
+<h3>Minimal example</h3>
+<div class="codebox"><pre>/* Author: Arthur Braga Padilha */
+const evidencias = [
+  { texto:"Sensor A above threshold", valor: 0.82,
+    confiabilidade:0.95, discriminacao:0.90, grupo:"telemetry" },
+  { texto:"Sensor B confirms",        valor: 0.79,
+    confiabilidade:0.95, discriminacao:0.88, grupo:"telemetry" },  // same origin
+  { texto:"Visual inspection clean",  valor:-0.40,
+    confiabilidade:0.70, discriminacao:0.60, grupo:"inspection" },
+  { texto:"History not checked",      valor: 0.00,
+    confiabilidade:1.00, discriminacao:1.00, grupo:"gap" }
+];
+
+const r = TrinarioV33.julgar(evidencias);
+
+console.log(r.decisao);            // 1, 0, or -1
+console.log(r.diagnostico);        // reason, when U?
+console.log(TrinarioV33.explicar(r));
+console.log("reach ceiling:", (100*r.teto).toFixed(2) + "%");
+r.agenda.forEach(a =&gt;
+  console.log(a.grupo, "gain", a.ganho.toFixed(2), "pp"));</pre></div>
+
+<h3>Usage patterns</h3>
+<div class="grid two">
+<div class="card"><h3>Check reach before deciding</h3>
+<div class="codebox"><pre>const a = TrinarioV33.alcancavel(evidencias, 0.20);
+if (!a.possivel) {
+  console.warn(a.aviso);
+  return "U? — base structurally incapable";
+}</pre></div>
+<p>Avoids spending effort on a set that could never produce a conclusion.</p></div>
+
+<div class="card"><h3>Treat U? as a state, not an error</h3>
+<div class="codebox"><pre>switch (r.decisao) {
+  case  1: apply(); break;
+  case -1: reject(); break;
+  case  0: /* do NOT force a side */
+    log(r.diagnostico);
+    investigate(r.agenda[0].grupo);
+}</pre></div>
+<p>The first item on the agenda is what would move the conclusion the most.</p></div>
+
+<div class="card"><h3>Declare dependency between sources</h3>
+<div class="codebox"><pre>// WRONG: three echoes become three witnesses
+{valor:.8, grupo:"a"}, {valor:.8, grupo:"b"}, {valor:.8, grupo:"c"}
+
+// RIGHT: same origin, one voice
+{valor:.8, grupo:"report-7"}, {valor:.8, grupo:"report-7"},
+{valor:.8, grupo:"report-7"}</pre></div>
+<p>Grouping is the most powerful human input to the method — and the easiest to get wrong.</p></div>
+
+<div class="card"><h3>Gaps enter with value zero</h3>
+<div class="codebox"><pre>{ texto:"Exam not performed", valor: 0.00, grupo:"gap" }</pre></div>
+<p>A declared gap has weight and no direction: it raises U and lowers conviction. Admitting
+that something is unknown has a cost, and that's exactly what blocks optimistic revision by
+omission.</p></div>
+</div>
+
+<h3>Gates and calibration</h3>
+<div class="codebox"><pre>TrinarioV33.PORTOES
+// { pisoDirecao: 0.20, limiteIgnorancia: 0.68,
+//   limiteConflito: 0.45, tau: 3.2, teto: 0.95 }
+
+// Override per call, without changing the global default:
+TrinarioV33.julgar(evidencias, { pisoDirecao: 0.30 });
+
+// Previous version's gates, for comparison:
+TrinarioV33.julgar(evidencias, TrinarioV33.PORTOES_V32);</pre></div>
+<div class="card" style="border-color:rgba(240,201,108,.4)">
+<h3 style="color:var(--unk)">Calibration warning</h3>
+<p>The v3.3 gates were calibrated for a cost function in which an error costs about four times
+as much as a useful abstention. <b>If your application needs high coverage, or if your error
+cost is low, recalibrate.</b> Use <code>PORTOES_V32</code> as a more permissive starting point,
+or sweep <code>pisoDirecao</code> against your own costs.</p></div>
+
+<h3>Guaranteed invariants</h3>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Invariant</th><th>Guarantee</th></tr></thead>
+<tbody>
+<tr><td>P + N + U = 1</td><td>Exact, by construction. Verified in floating point.</td></tr>
+<tr><td>|R| ≤ 0.95</td><td>Bounded on output; no knowledge reaches 100%.</td></tr>
+<tr><td>Order invariance</td><td>Permuting the evidence changes no field of the result.</td></tr>
+<tr><td>Repetition immunity</td><td>k copies in the same group produce the same as one.</td></tr>
+<tr><td>Determinism</td><td>No internal state, no history, no randomness.</td></tr>
+</tbody></table></div>
+<p class="lead" style="font-size:.92rem">The absence of history is deliberate: an earlier
+version used confirmation across three consecutive rounds, which made a case's verdict depend
+on which cases came before it. In testing, 31.13% of verdicts changed when the same set was
+reordered.</p>
+</section>
+</section>
+
+<!-- ============================ WORKBENCHES ============================ -->
+<section class="app-view" id="benchmarks-view">
+<section class="wrap" style="padding-top:38px">
+<div class="section-head"><div><p class="eyebrow">Reproducible experiments</p>
+<h2>Workbenches</h2></div><span class="badge">Arthur Braga Padilha</span></div>
+<p class="lead">All three experiments run in your browser, calling the same API from the
+previous tab. Each run generates fresh evidence with ground truth known by construction.</p>
+
+<div class="experiment card">
+<h3>Experiment 1 · Precision × coverage frontier</h3>
+<p>Sweeps the direction floor end to end and measures how precision and coverage trade off.
+It's the honest way to compare calibrations: at the same coverage point, which is more precise?</p>
+<div class="exp-controls">
+<div class="control-box"><label>Cases <span id="wb1nv">3000</span></label>
+<input id="wb1n" type="range" min="500" max="8000" step="500" value="3000"
+ data-acao="wb1n"></div>
+<div class="control-box"><label>Environment</label>
+<select id="wb1amb" class="btn" style="width:100%;margin-top:10px">
+<option value="limpo">clean</option><option value="ruidoso">noisy</option>
+<option value="contraditorio">contradictory</option><option value="escasso">scarce</option>
+<option value="misto" selected>mixed</option></select></div>
+<div class="control-box" style="display:flex;align-items:flex-end">
+<button type="button" class="btn primary" style="width:100%" data-acao="wbExp1">Run</button></div>
+</div>
+<div id="wb1out" class="result"><p style="color:var(--muted)">Click run.</p></div>
+</div>
+
+<div class="experiment card">
+<h3>Experiment 2 · Immunity to repeating the same source</h3>
+<p>The actual information is held constant; only how many times each source is registered
+changes. A core with correct grouping should keep the line flat.</p>
+<button type="button" class="btn primary" data-acao="wbExp2">Run</button>
+<div id="wb2out" class="result" style="margin-top:14px"><p style="color:var(--muted)">Click run.</p></div>
+</div>
+
+<div class="experiment card">
+<h3>Experiment 3 · Accumulation of independent evidence</h3>
+<p>Independent, agreeing voices, all pointing to the same value. Measures whether the resultant
+grows with quantity — and how much it saturates.</p>
+<button type="button" class="btn primary" data-acao="wbExp3">Run</button>
+<div id="wb3out" class="result" style="margin-top:14px"><p style="color:var(--muted)">Click run.</p></div>
+</div>
+</section>
+</section>
+
+<!-- ============================ INTERACTIVE WORKBENCH ============================ -->
+<section class="app-view" id="workbench-view">
+<section class="wrap" style="padding-top:38px">
+<div class="section-head"><div><p class="eyebrow">Personal decision lab</p>
+<h2>Interactive Workbench</h2></div><span class="badge">Arthur Braga Padilha</span></div>
+<p class="lead">Register propositions — hypotheses, theories, or facts — and watch the method
+compute P, N, U, D, S, C, Q, and R in real time, with every proposition added or updated.
+Choose the engine version before you start: v3.3 Standard, v3.4 Medium, or v3.4 Advanced.</p>
+
+<div class="card" style="margin-bottom:18px">
+<div class="controls">
+<label style="min-width:220px">Engine version
+<select id="wkVersao" class="btn" style="width:100%;margin-top:6px" data-acao="wkVersaoMudou">
+<option value="v33" selected>v3.3 Standard</option>
+<option value="v34m">v3.4 Medium</option>
+<option value="v34a">v3.4 Advanced</option>
+</select></label>
+</div>
+</div>
+
+<div class="test">
+<div class="card">
+<h3 id="wkFormTitulo">New proposition</h3>
+<div class="controls" style="display:grid;gap:0">
+<label>Proposition text
+<input type="text" id="wkTexto" placeholder="E.g.: It will rain tomorrow" style="width:100%;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);margin-top:6px"></label>
+
+<label>Source category
+<select id="wkCategoria" class="btn" style="width:100%;margin-top:6px">
+<option value="hipotese">Hypothesis (guess, rumor — reliab. 0.55 · discrim. 0.30)</option>
+<option value="teoria" selected>Theory (backed estimate — reliab. 0.75 · discrim. 0.60)</option>
+<option value="fato">Fact (verified data — reliab. 0.92 · discrim. 0.85)</option>
+</select></label>
+
+<label>Proposition direction
+<select id="wkDirecao" class="btn" style="width:100%;margin-top:6px">
+<option value="1">Positive (in favor)</option>
+<option value="-1">Negative (against)</option>
+<option value="0">Neutral (no direction — counts only as ignorance mass)</option>
+</select></label>
+
+<label>Source / origin <span style="color:var(--muted);font-size:.82rem">(the same source repeated does not inflate the result)</span>
+<input type="text" id="wkFonte" placeholder="E.g.: weather forecast, colleague, report" style="width:100%;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);margin-top:6px"></label>
+
+<label>Confidence level <span id="wkConfV">70</span>%
+<input type="range" id="wkConfianca" min="0" max="95" step="1" value="70" data-acao="wkConf"></label>
+</div>
+<div style="display:flex;gap:10px;margin-top:16px">
+<button type="button" class="btn primary" id="wkBtnSalvar" data-acao="wkSalvar" style="flex:1">Add proposition</button>
+<button type="button" class="btn" id="wkBtnCancelar" data-acao="wkCancelar" style="display:none">Cancel edit</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Current result</h3>
+<div id="wkResultado">
+<p style="color:var(--muted)">Add at least one proposition to see the result.</p>
+</div>
+<div class="meter" style="display:none" id="wkMeterWrap">
+<div class="pointer" id="wkPointer" style="left:50%"></div>
+</div>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3>Registered propositions</h3>
+<div class="table-wrap"><table class="scientific-table" id="wkTabela">
+<thead><tr><th>Text</th><th>Category</th><th>Direction</th><th>Confidence</th><th>Source</th><th></th></tr></thead>
+<tbody id="wkTabelaCorpo"><tr><td colspan="6" style="color:var(--muted)">No propositions yet.</td></tr></tbody>
+</table></div>
+<button type="button" class="btn" data-acao="wkLimpar" style="margin-top:14px">Clear all</button>
+</div>
+
+</section>
+</section>
+
+<!-- ============================ BIA VS TRIA ============================ -->
+<section class="app-view" id="bia-view">
+<section class="wrap" style="padding-top:38px">
+<div class="section-head"><div><p class="eyebrow">Decision lab · v3.3</p>
+<h2>Bia vs Tria</h2></div><span class="badge">Arthur Braga Padilha</span></div>
+<p class="lead"><b>Bia</b> is forced to pick a side every round. <b>Tria</b> uses the v3.3 core
+and can answer U?, investigating to resolve the doubt. Ground truth stays hidden until
+resolution.</p>
+
+<div class="card" style="margin-bottom:16px">
+<div class="controls">
+<button type="button" class="btn primary" id="btStart" data-acao="btIniciar">Start</button>
+<button type="button" class="btn" id="btPause" data-acao="btPausar" disabled>Pause</button>
+<button type="button" class="btn" data-acao="btPasso">Next step</button>
+<button type="button" class="btn" data-acao="btReset">Restart</button>
+<label>Strategy <select id="btEstrategia" class="btn">
+<option value="balanced" selected>balanced</option>
+<option value="adversarial">adversarial</option>
+<option value="confirmatory">confirmatory</option></select></label>
+<label>Limit <input id="btLimite" type="number" min="1" max="20" value="8" style="width:60px"></label>
+<label>Seed <input id="btSemente" type="number" value="20260720" style="width:110px"></label>
+<label>Speed <input id="btVel" type="range" min="60" max="1200" step="60" value="420"></label>
+</div>
+</div>
+
+<div class="grid three" style="margin-bottom:16px">
+<div class="card score"><p class="eyebrow">Mandatory binary decision</p><h3>Bia</h3>
+<strong id="btBiaScore" style="font-size:2rem;display:block;color:var(--blue)">0</strong>
+<div class="meta"><span>Adequacy <b id="btBiaAdeq">0%</b></span>
+<span>Precision <b id="btBiaPrec">0%</b></span><span>Errors <b id="btBiaErr">0</b></span></div></div>
+<div class="card score" style="text-align:center"><p class="eyebrow">Round</p>
+<strong id="btRodada" style="font-size:2.4rem;display:block">0</strong>
+<small id="btLider" style="color:var(--muted)">Tied</small></div>
+<div class="card score"><p class="eyebrow">P–N–U core with U?</p><h3>Tria 3.3</h3>
+<strong id="btTriaScore" style="font-size:2rem;display:block;color:var(--pos)">0</strong>
+<div class="meta"><span>Adequacy <b id="btTriaAdeq">0%</b></span>
+<span>Precision <b id="btTriaPrec">0%</b></span><span>Coverage <b id="btTriaCob">0%</b></span>
+<span>Useful U? <b id="btTriaE">0/0</b></span><span>Investigations <b id="btTriaInv">0</b></span></div></div>
+</div>
+
+<div class="card" style="margin-bottom:16px">
+<div class="section-head" style="margin-bottom:10px"><div><p class="eyebrow">Real-time comparison</p>
+<h3 style="margin:0">Cumulative score · Bia vs Tria</h3></div>
+<span class="badge"><span style="color:var(--blue)">■</span> Bia &nbsp; <span style="color:var(--pos)">■</span> Tria</span></div>
+<canvas id="btGrafico" width="1100" height="300" style="width:100%;display:block;border:1px solid var(--line);border-radius:14px;background:#050e13"></canvas>
+<div class="meta"><span>Rounds <b id="btGrRodadas">0</b></span>
+<span>Tria's lead <b id="btGrVant">0</b></span>
+<span>Best streak <b id="btGrSeq">—</b></span></div>
+</div>
+<div class="card" style="margin-bottom:16px">
+<div class="section-head" style="margin-bottom:8px"><div><p class="eyebrow">Proposition under judgment</p>
+<h3 id="btProp" style="margin:0">Waiting to start.</h3></div><span class="badge" id="btPadrao">—</span></div>
+<div class="meta"><span>Hidden truth <b id="btVerdade">HIDDEN</b></span>
+<span>Step <b id="btEtapa">0 / 0</b></span><span>Target state <b id="btObj">—</b></span>
+<span>Error cost <b id="btCE">—</b></span><span>Waiting cost <b id="btCW">—</b></span></div>
+<div class="formula" style="font-family:inherit;font-size:.95rem" id="btEvid">No evidence processed yet.</div>
+</div>
+
+<div class="grid two">
+<div class="card"><div class="section-head" style="margin-bottom:8px"><h3 style="margin:0">Bia</h3>
+<span class="badge" id="btBiaDec">WAITING</span></div>
+<div class="meter"><div id="btBiaMeter" style="width:50%"></div></div>
+<div class="meta"><span>Resultant <b id="btBiaR">0.000</b></span>
+<span>Evidence <b id="btBiaEv">0</b></span></div>
+<ol class="log" id="btBiaLog" style="max-height:150px;overflow:auto;font-size:.78rem;color:var(--muted)"></ol></div>
+<div class="card"><div class="section-head" style="margin-bottom:8px"><h3 style="margin:0">Tria</h3>
+<span class="badge" id="btTriaDec">WAITING</span></div>
+<div class="meter"><div id="btTriaMeter" style="width:50%"></div></div>
+<div class="meta"><span>R <b id="btTriaR">0.000</b></span><span>P <b id="btP">0.000</b></span>
+<span>N <b id="btN">0.000</b></span><span>U <b id="btU">1.000</b></span>
+<span>Conflict <b id="btC">0.000</b></span><span>Sufficiency <b id="btS">0.000</b></span></div>
+<ol class="log" id="btTriaLog" style="max-height:150px;overflow:auto;font-size:.78rem;color:var(--muted)"></ol></div>
+</div>
+
+<h3 style="margin-top:22px">History</h3>
+<div class="table-wrap"><table class="scientific-table" id="btHist"></table></div>
+
+<h3 style="margin-top:22px">Automatic batch · Bia vs Tria</h3>
+<div class="card"><div class="controls">
+<label>Rounds per seed <input id="btBn" type="number" min="200" max="6000" step="200" value="2000" style="width:80px"></label>
+<label>Seeds <input id="btBs" type="number" min="1" max="12" value="4" style="width:60px"></label>
+<button type="button" class="btn primary" data-acao="btBateria">Run batch</button></div>
+<div id="btBout" class="result" style="margin-top:12px"><p style="color:var(--muted)">Runs both rats over the same seeds, with the v3.3 core.</p></div></div>
+</section>
+</section>
+
+<!-- ============================ RAT MAZE ============================ -->
+<section class="app-view" id="lab-view">
+<section class="wrap" style="padding-top:38px">
+<div class="section-head"><div><p class="eyebrow">Navigation lab · v3.3</p>
+<h2>Rat Maze</h2></div><span class="badge">Arthur Braga Padilha</span></div>
+<p class="lead"><b>Bia</b> stores one bit per cell: visited or not. "I've been here" and "this
+is provably useless" are the same value to her. <b>Tria</b> carries the live path and the
+sealed doors — refuted subtrees collapse and are freed from memory. The race verdict is given
+by the v3.3 core.</p>
+
+<div class="card" style="margin-bottom:16px"><div class="controls">
+<button type="button" class="btn primary" id="rtRun" data-acao="rtToggle">Start race</button>
+<button type="button" class="btn" data-acao="rtNovo">New maze</button>
+<button type="button" class="btn" data-acao="rtRepetir">Repeat</button>
+<button type="button" class="btn" data-acao="rtLote">Run 100 races</button>
+<label>Size <select id="rtTam" class="btn" data-acao="rtNovo">
+<option>15</option><option>21</option><option selected>27</option><option>41</option></select></label>
+<label>Speed <input id="rtVel" type="range" min="1" max="60" value="18"></label>
+</div></div>
+
+<div class="grid two">
+<div class="card"><div class="section-head" style="margin-bottom:8px">
+<div><p class="eyebrow">binary memory · 1 bit per cell</p><h3 style="margin:0;color:var(--blue)">Bia</h3></div>
+<span class="badge" id="rtCoroaB" style="visibility:hidden">arrived first</span></div>
+<canvas id="rtCvB" width="520" height="520" style="width:100%;display:block;border:1px solid var(--line);border-radius:14px;background:#050e13"></canvas>
+<div class="meta"><span>Ticks <b id="rtBT">—</b></span><span>Re-entries <b id="rtBR">0</b></span>
+<span>Memory <b id="rtBM">0</b></span></div></div>
+<div class="card"><div class="section-head" style="margin-bottom:8px">
+<div><p class="eyebrow">virtual trit · live path + sealed doors</p><h3 style="margin:0;color:var(--pos)">Tria</h3></div>
+<span class="badge" id="rtCoroaT" style="visibility:hidden">arrived first</span></div>
+<canvas id="rtCvT" width="520" height="520" style="width:100%;display:block;border:1px solid var(--line);border-radius:14px;background:#050e13"></canvas>
+<div class="meta"><span>Ticks <b id="rtTT">—</b></span><span>Re-entries <b id="rtTR">0</b></span>
+<span>Peak memory <b id="rtTM">0</b></span></div></div>
+</div>
+
+<div class="card" id="rtPainel" style="margin-top:16px;display:none">
+<div class="section-head" style="margin-bottom:8px"><div><p class="eyebrow">Verdict by the v3.3 core</p>
+<h3 style="margin:0">"Trinary reasoning outperformed binary in this maze"</h3></div>
+<span class="badge" id="rtEstado">—</span></div>
+<div class="table-wrap"><table class="scientific-table" id="rtEvid"></table></div>
+<div class="meter" style="margin-top:14px"><div id="rtMeter" style="width:50%"></div></div>
+<div class="meta" style="margin-top:10px">
+<span>R <b id="rtR">0.00%</b></span><span>P <b id="rtP">0.000</b></span>
+<span>N <b id="rtN">0.000</b></span><span>U <b id="rtU">0.000</b></span>
+<span>Conflict <b id="rtC">0.000</b></span><span>Reach ceiling <b id="rtTeto">0.00%</b></span></div>
+<p id="rtMsg" style="margin-top:12px"></p>
+<h3 style="margin-top:16px">Investigation agenda</h3>
+<div class="table-wrap"><table class="scientific-table" id="rtAgenda"></table></div>
+</div>
+<div id="rtLote" style="margin-top:16px"></div>
+
+<div class="card" style="margin-top:18px">
+<h3>Why the evidence was reduced to four</h3>
+<p>Each rat moves one cell per tick, so <code>time = steps</code> by construction. Measuring the
+correlation of eight candidate metrics across 1,146 races, four of them — speed, steps, checks,
+and excess steps over optimal — have correlation 1.00 with each other. Counting all four would
+mean recording the same witness four times.</p>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Metric</th><th>Correlation with speed</th><th>Decision</th><th>Group</th></tr></thead>
+<tbody>
+<tr><td>Speed to exit</td><td>—</td><td style="color:var(--pos)">kept</td><td>kinetic</td></tr>
+<tr><td>Steps · Checks · Excess over optimal</td><td style="color:var(--neg)">1.00</td>
+<td style="color:var(--neg)">dropped</td><td>—</td></tr>
+<tr><td>Re-entries (count)</td><td style="color:var(--neg)">0.95</td>
+<td style="color:var(--neg)">dropped</td><td>—</td></tr>
+<tr><td>Rework (re-entries ÷ steps)</td><td style="color:var(--unk)">0.89</td>
+<td style="color:var(--unk)">kept, same group</td><td>kinetic</td></tr>
+<tr><td>Maze coverage</td><td style="color:var(--unk)">0.84</td>
+<td style="color:var(--unk)">kept, same group</td><td>kinetic</td></tr>
+<tr><td>Peak memory</td><td style="color:var(--pos)">0.25</td>
+<td style="color:var(--pos)">kept, independent</td><td>memory</td></tr>
+</tbody></table></div>
+<p class="lead" style="font-size:.92rem">The three correlated metrics fall into the
+<b>same dependency group</b>. v3.3's grouping reduces them to a single voice — which is exactly
+the correct behavior, and what the previous version failed to do.</p>
+</div>
+</section>
+</section>
+
+<!-- ============================ VALIDATION ============================ -->
+<section class="app-view" id="validation-view">
+<section class="wrap" style="padding-top:38px">
+<div class="section-head"><div><p class="eyebrow">Measured results</p>
+<h2>v3.3 Validation</h2></div><span class="badge">Arthur Braga Padilha</span></div>
+
+<h3>Fit vs. holdout</h3>
+<p class="lead">Five seeds were used to calibrate the gates. Eight seeds that took no part in
+the fit were used to validate. The holdout gain is practically identical to the fit gain — no
+detectable overfitting.</p>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Set</th><th>Version</th><th>Score</th><th>Adequacy</th><th>Precision</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr><td>Fit · 5 seeds</td><td>v3.2</td><td>100,119</td><td>76.39%</td><td>70.79%</td><td>79.29%</td></tr>
+<tr><td>Fit · 5 seeds</td><td><b style="color:var(--pos)">v3.3</b></td><td><b>149,226</b></td><td><b>87.48%</b></td><td><b>77.00%</b></td><td>40.98%</td></tr>
+<tr><td>Holdout · 8 seeds</td><td>v3.2</td><td>101,201</td><td>76.65%</td><td>70.93%</td><td>78.52%</td></tr>
+<tr><td>Holdout · 8 seeds</td><td><b style="color:var(--pos)">v3.3</b></td><td><b>151,585</b></td><td><b>87.80%</b></td><td><b>77.63%</b></td><td>40.79%</td></tr>
+</tbody></table></div>
+<div class="kpi-strip" style="margin-top:16px">
+<div class="card"><strong>+49.8%</strong><span>Holdout score</span></div>
+<div class="card"><strong>+11.14</strong><span>pp of adequacy</span></div>
+<div class="card"><strong>+6.70</strong><span>pp of precision</span></div>
+<div class="card"><strong>−37.72</strong><span>pp of coverage</span></div>
+</div>
+
+<h3 style="margin-top:26px">Bia against Tria 3.3</h3>
+<p>3,000 rounds with the v3.3 core. Bia is forced to decide every round; Tria can abstain and
+investigate. The lab's chart shows this same divergence accumulating in real time.</p>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Metric</th><th>Bia</th><th>Tria 3.3</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td>Cumulative score</td><td style="color:var(--neg)">−49,036</td>
+<td style="color:var(--pos)"><b>106,668</b></td><td style="color:var(--pos)"><b>+155,704</b></td></tr>
+<tr><td>Epistemic adequacy</td><td>56.80%</td><td style="color:var(--pos)"><b>86.83%</b></td><td>+30.03 pp</td></tr>
+<tr><td>Precision when deciding</td><td>56.80%</td><td style="color:var(--pos)"><b>75.53%</b></td><td>+18.73 pp</td></tr>
+<tr><td>Coverage</td><td>100%</td><td style="color:var(--unk)">39.50%</td><td>−60.50 pp</td></tr>
+<tr><td>Errors made</td><td style="color:var(--neg)">1,296</td>
+<td style="color:var(--pos)"><b>290</b></td><td style="color:var(--pos)">−1,006</td></tr>
+</tbody></table></div>
+<p class="lead" style="font-size:.95rem">Bia makes <b>4.5 times more errors</b>. The score gap
+is the economic value of the right to say U?: abstaining in 60% of rounds costs coverage and
+buys precision, and under this cost function the trade is heavily favorable.</p>
+
+<h3 style="margin-top:26px">Robustness to protocol conditions</h3>
+<p>Holdout, 3,000 rounds per seed. The gain holds across every investigation strategy and every
+limit tested.</p>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Condition</th><th>v3.2</th><th>v3.3</th><th>Gain</th></tr></thead>
+<tbody>
+<tr><td>Balanced strategy, limit 8</td><td>75,728</td><td>113,293</td><td style="color:var(--pos)">+37,565</td></tr>
+<tr><td>Adversarial strategy</td><td>81,298</td><td>112,407</td><td style="color:var(--pos)">+31,109</td></tr>
+<tr><td>Confirmatory strategy</td><td>70,347</td><td>111,722</td><td style="color:var(--pos)">+41,375</td></tr>
+<tr><td>Investigation limit 3</td><td>71,075</td><td>108,295</td><td style="color:var(--pos)">+37,220</td></tr>
+<tr><td>Investigation limit 20</td><td>75,804</td><td>113,364</td><td style="color:var(--pos)">+37,559</td></tr>
+</tbody></table></div>
+
+<h3 style="margin-top:26px">Reformulations tested and rejected</h3>
+<p>Before recalibrating, I tried three structural changes. All of them made things worse, and
+for the same reason: they raised coverage to 96–99% and forced a decision in rounds where the
+scoring itself preferred abstention.</p>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Variant</th><th>Score</th><th>Δ adequacy</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Source-based grouping instead of evidence-based grouping</td><td>67,832</td>
+<td style="color:var(--neg)">−6.90 pp</td><td style="color:var(--neg)">rejected</td></tr>
+<tr><td>Bipolar-average core with mass</td><td style="color:var(--neg)">−40,027</td>
+<td style="color:var(--neg)">−17.05 pp</td><td style="color:var(--neg)">rejected</td></tr>
+<tr><td>Hybrid: bipolar averages with grouping</td><td>6,746</td>
+<td style="color:var(--neg)">−13.25 pp</td><td style="color:var(--neg)">rejected</td></tr>
+</tbody></table></div>
+<p class="lead" style="font-size:.95rem">The path that worked was the opposite of what I
+expected: <b>abstain more, not decide better</b>.</p>
+
+<h3 style="margin-top:26px">Verified invariants</h3>
+<div class="table-wrap"><table class="scientific-table">
+<thead><tr><th>Invariant</th><th>Test</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>P + N + U = 1</td><td>All cases</td><td style="color:var(--pos)">exact</td></tr>
+<tr><td>|R| ≤ 0.95</td><td>Bounded on output</td><td style="color:var(--pos)">0 violations</td></tr>
+<tr><td>Input-order invariance</td><td>3,000 permutations</td><td style="color:var(--pos)">0 violations</td></tr>
+<tr><td>Immunity to repeating the same source</td><td>1 to 8 copies</td><td style="color:var(--pos)">identical result</td></tr>
+<tr><td>Determinism</td><td>Repeated runs</td><td style="color:var(--pos)">bit for bit</td></tr>
+</tbody></table></div>
+
+<h3 style="margin-top:26px">Declared limitations</h3>
+<div class="grid two">
+<div class="card"><h3 style="color:var(--unk)">The gain is specific to this cost function</h3>
+<p>The gates were moved to the cost equilibrium this lab defines. A different ratio between
+error cost and waiting cost shifts the optimum, and the calibration needs to be redone.</p></div>
+<div class="card"><h3 style="color:var(--unk)">Coverage drops by roughly half</h3>
+<p>From 78.52% to 40.79%. Applications that require a decision every round should not use this
+calibration without first recomputing their own costs.</p></div>
+<div class="card"><h3 style="color:var(--unk)">The method measures consensus, not accumulation</h3>
+<p>P, N, and U are averages across voices. Direction does not grow with the number of agreeing
+voices: the resultant grows only through sufficiency. It is not a Bayesian accumulator.</p></div>
+<div class="card"><h3 style="color:var(--unk)">Grouping is a human decision</h3>
+<p>Declaring that two pieces of evidence share an origin is the method's most powerful input,
+and it is external to it. Getting a grouping wrong costs more than getting any value wrong.</p></div>
+</div>
+</section>
+
+<footer class="wrap" style="padding:40px 0;border-top:1px solid var(--line);margin-top:40px;color:var(--muted);font-size:.9rem">
+<p><strong>Trinary Method — version 3.3</strong> · P–N–U vector core with dependency grouping,
+recalibrated gates, and reach ceiling.</p>
+<p>Author: <strong>Arthur Braga Padilha</strong> · July 28, 2026 · integrated document, single
+file, no external dependencies.</p>
+</footer>
+</section>
+</main>
+
+<script>
+/* =====================================================================
+   TRINARY METHOD — reference API, version 3.3
+   Author: Arthur Braga Padilha
+   ---------------------------------------------------------------------
+   P–N–U vector core with dependency grouping, recalibrated decision
+   gates, and a first-class U? state.
+   Note: this live copy powers the interactive demo on this page and
+   has its user-facing message strings localized to English. The
+   canonical, byte-identical reference implementation — with the
+   original Portuguese field names and messages, exactly as published
+   for import into any project — lives in the API tab and in
+   src/trinario-v3.js.
+   ===================================================================== */
+const TrinarioV33 = (function () {
+  "use strict";
+  const AUTOR = "Arthur Braga Padilha";
+  const VERSAO = "3.3";
+
+  /* Decision gates — calibrated to the break-even point of the cost
+     function (see §Mathematics). Changing them changes when the method
+     decides, never what it computes. */
+  const PORTOES = Object.freeze({
+    pisoDirecao: 0.20,      /* minimum |D| to leave U? */
+    limiteIgnorancia: 0.68, /* U above which it declares ignorance */
+    limiteConflito: 0.45,   /* C above which it declares conflict */
+    tau: 3.2,               /* sufficiency scale */
+    teto: 0.95              /* no knowledge is 100% true */
+  });
+
+  const PORTOES_V32 = Object.freeze({
+    pisoDirecao: 0.08, limiteIgnorancia: 0.75, limiteConflito: 0.45,
+    tau: 3.2, teto: 0.95
+  });
+
+  /* v3.4 Medium ("balanced") — trades a bit of floor for faster sufficiency */
+  const PORTOES_V34_MEDIUM = Object.freeze({
+    pisoDirecao: 0.18, limiteIgnorancia: 0.69, limiteConflito: 0.33,
+    tau: 3.3, teto: 0.95, amortecimentoPiso: 0.66
+  });
+
+  /* v3.4 Advanced ("conservative") — higher floor, decides less, errs less */
+  const PORTOES_V34_ADVANCED = Object.freeze({
+    pisoDirecao: 0.26, limiteIgnorancia: 0.67, limiteConflito: 0.29,
+    tau: 2.62, teto: 0.95, amortecimentoPiso: 0.67
+  });
+
+  const limitar = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* -------------------------------------------------------------------
+     normalizar(e) — accepts evidence in two equivalent forms:
+       {valor: -0.95..0.95, ...}            direct form
+       {direcao: ±1, forca: 0..0.95, ...}   decomposed form
+     Optional fields: confiabilidade (0..1), discriminacao (0..1),
+     grupo (string), and fonte (string).
+     ------------------------------------------------------------------- */
+  function normalizar(e) {
+    const conf = e.confiabilidade === undefined ? 1 : limitar(e.confiabilidade, 0, 1);
+    const disc = e.discriminacao === undefined ? 1 : limitar(e.discriminacao, 0, 1);
+    let valor;
+    if (e.valor !== undefined) valor = e.valor;
+    else valor = (e.direcao >= 0 ? 1 : -1) * Math.abs(e.forca || 0);
+    return {
+      texto: e.texto || "",
+      fonte: e.fonte || "",
+      grupo: String(e.grupo !== undefined ? e.grupo : (e.fonte || Math.random())),
+      valor: limitar(valor, -PORTOES.teto, PORTOES.teto),
+      confiabilidade: conf,
+      discriminacao: disc,
+      peso: limitar(conf * disc, 0, 1)
+    };
+  }
+
+  /* -------------------------------------------------------------------
+     julgar(evidencias, opcoes) — full evaluation.
+     Returns { P, N, U, D, C, S, R, nEff, decisao, diagnostico, grupos,
+               teto, agenda }
+     decisao ∈ { 1, 0, -1 }   with 0 being the U? state
+     ------------------------------------------------------------------- */
+  function julgar(evidencias, opcoes) {
+    const op = Object.assign({}, PORTOES, opcoes || {});
+    const evs = (evidencias || []).map(normalizar);
+
+    if (!evs.length) {
+      return {
+        P: 0, N: 0, U: 1, D: 0, C: 0, S: 0, R: 0, nEff: 0, teto: 0,
+        decisao: 0, diagnostico: "U? — total absence of evidence",
+        grupos: [], agenda: [], autor: AUTOR, versao: VERSAO
+      };
+    }
+
+    /* 1. dependency grouping: evidence in the same group forms a
+          single voice. Repeating the same source does not inflate
+          the conclusion. */
+    const mapa = new Map();
+    for (const e of evs) {
+      if (!mapa.has(e.grupo)) mapa.set(e.grupo, []);
+      mapa.get(e.grupo).push(e);
+    }
+    const grupos = [];
+    for (const [nome, itens] of mapa) {
+      let sw = 0, swx = 0, sw2 = 0;
+      for (const e of itens) { sw += e.peso; swx += e.peso * e.valor; sw2 += e.peso * e.peso; }
+      const x = sw ? swx / sw : 0;         /* weighted average value of the group */
+      const q = sw ? sw2 / sw : 0;         /* effective weight: immune to repetition */
+      grupos.push({
+        nome, n: itens.length, x, q,
+        p: q * Math.max(x, 0), n_: q * Math.max(-x, 0), u: 1 - q * Math.abs(x)
+      });
+    }
+
+    /* 2. P–N–U vector: each group is a voice, P + N + U = 1 */
+    const media = k => grupos.reduce((a, g) => a + g[k], 0) / grupos.length;
+    const P = media("p"), N = media("n_"), U = media("u");
+    const D = P - N;
+
+    /* 3. sufficiency and conflict */
+    const sq = grupos.reduce((a, g) => a + g.q, 0);
+    const sq2 = grupos.reduce((a, g) => a + g.q * g.q, 0);
+    const nEff = sq2 ? (sq * sq) / sq2 : 0;   /* effective number of voices */
+    const cobertura = limitar(grupos.length / Math.max(3, op.minimoVozes || 3), 0, 1);
+    const S = limitar((1 - Math.exp(-nEff / op.tau)) * cobertura, 0, 1);
+    const C = (P + N) > 0 ? (2 * Math.min(P, N)) / (P + N) : 0;
+
+    /* 4. reported resultant */
+    const amortPiso = op.amortecimentoPiso === undefined ? 0.55 : op.amortecimentoPiso;
+    const Q = limitar((1 - U) * (1 - C) * (amortPiso + (1 - amortPiso) * S), 0, 1);
+    const R = limitar(D * (amortPiso + (1 - amortPiso) * Q), -op.teto, op.teto);
+
+    /* 5. reach ceiling: maximum |R| this base can produce */
+    const massaMax = Math.max(
+      grupos.reduce((a, g) => a + (g.x > 0 ? g.q : 0), 0),
+      grupos.reduce((a, g) => a + (g.x < 0 ? g.q : 0), 0));
+    const teto = grupos.length ? op.teto * (massaMax / grupos.length) : 0;
+
+    /* 6. decision gates — v3.3 */
+    let decisao, diagnostico;
+    if (U >= op.limiteIgnorancia) {
+      decisao = 0; diagnostico = "U? — ignorance";
+    } else if ((P >= 0.28 && N >= 0.28 && Math.abs(D) <= 0.12) ||
+               (C >= op.limiteConflito && (P + N) >= 0.30 && nEff >= 6)) {
+      decisao = 0; diagnostico = "U? — conflict";
+    } else if (Math.abs(D) < op.pisoDirecao) {
+      decisao = 0; diagnostico = "U? — insufficient direction";
+    } else if (D > 0) {
+      decisao = 1; diagnostico = "POSITIVE — sufficient direction";
+    } else {
+      decisao = -1; diagnostico = "NEGATIVE — sufficient direction";
+    }
+
+    /* 7. investigation agenda: how much R would move by pushing each
+          voice to its epistemic limit */
+    const agenda = grupos.map(g => {
+      const alvo = grupos.map(z => z.nome === g.nome
+        ? Object.assign({}, z, { x: (Math.sign(z.x) || 1) * op.teto,
+            p: z.q * Math.max((Math.sign(z.x) || 1) * op.teto, 0),
+            n_: z.q * Math.max(-(Math.sign(z.x) || 1) * op.teto, 0) })
+        : z);
+      const P2 = alvo.reduce((a, z) => a + z.p, 0) / alvo.length;
+      const N2 = alvo.reduce((a, z) => a + z.n_, 0) / alvo.length;
+      return { grupo: g.nome, vozes: g.n, valor: g.x, peso: g.q,
+               contribuicao: 100 * (g.p - g.n_) / grupos.length,
+               ganho: Math.abs((P2 - N2) - D) * 100 };
+    }).sort((a, b) => b.ganho - a.ganho);
+
+    return { P, N, U, D, C, S, Q, R, nEff, teto, decisao, diagnostico,
+             grupos, agenda, autor: AUTOR, versao: VERSAO };
+  }
+
+  /* -------------------------------------------------------------------
+     explicar(resultado) — human-readable verdict text
+     ------------------------------------------------------------------- */
+  function explicar(r) {
+    if (r.decisao === 0) {
+      if (r.diagnostico.indexOf("ignorance") >= 0)
+        return "Not enough basis: the ignorance mass (" +
+               r.U.toFixed(3) + ") exceeds the limit. Seek more evidence.";
+      if (r.diagnostico.indexOf("conflict") >= 0)
+        return "The evidence opposes itself in a balanced way (conflict " +
+               r.C.toFixed(3) + "). Investigate the source of the divergence.";
+      return "There is direction, but it's too weak (|D| = " + Math.abs(r.D).toFixed(3) +
+             "). Seek evidence that supports the previous premises.";
+    }
+    return (r.decisao > 0 ? "Positive trend" : "Negative trend") +
+           ": direction " + r.D.toFixed(3) + ", resultant " +
+           (100 * r.R).toFixed(2) + "%, maximum reach " +
+           (100 * r.teto).toFixed(2) + "%.";
+  }
+
+  /* -------------------------------------------------------------------
+     alcancavel(evidencias, limiar) — can the base reach the threshold?
+     Avoids the unreachable-threshold class of error.
+     ------------------------------------------------------------------- */
+  function alcancavel(evidencias, limiar) {
+    const r = julgar(evidencias);
+    return { teto: r.teto, limiar: limiar,
+             possivel: r.teto >= limiar,
+             aviso: r.teto < limiar
+               ? "Base unable to reach the threshold: ceiling " +
+                 (100 * r.teto).toFixed(2) + "% < " + (100 * limiar).toFixed(2) + "%."
+               : null };
+  }
+
+  return { julgar, explicar, alcancavel, normalizar,
+           PORTOES, PORTOES_V32, PORTOES_V34_MEDIUM, PORTOES_V34_ADVANCED, AUTOR, VERSAO };
+})();
+
+
+
+/* =====================================================================
+   TRINARY METHOD — Integrated document v3.3
+   Author: Arthur Braga Padilha
+   Single engine: TrinarioV33 (same math and gates as published in the
+   API tab; user-facing message strings are localized here — see note
+   above the engine definition)
+   ===================================================================== */
+
+/* ---------- navigation between views ---------- */
+(function () {
+  const botoes = document.querySelectorAll(".view-nav .btn");
+  function ir(alvo) {
+    document.querySelectorAll(".app-view").forEach(v => v.classList.remove("is-active"));
+    const el = document.getElementById(alvo);
+    if (el) el.classList.add("is-active");
+    botoes.forEach(b => b.classList.toggle("active", b.dataset.target === alvo));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  botoes.forEach(b => b.addEventListener("click", () => ir(b.dataset.target)));
+  document.querySelectorAll("[data-goto]").forEach(b =>
+    b.addEventListener("click", () => ir(b.dataset.goto)));
+})();
+
+function copiarAPI(btn) {
+  const pre = document.getElementById("apiCode");
+  const txt = pre.textContent;
+  const ok = () => { const a = btn.textContent; btn.textContent = "Copied";
+    setTimeout(() => btn.textContent = a, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(ok).catch(() => selecionar(pre, btn));
+  } else selecionar(pre, btn);
+}
+function selecionar(pre, btn) {
+  try {
+    const sel = window.getSelection(), rng = document.createRange();
+    rng.selectNodeContents(pre); sel.removeAllRanges(); sel.addRange(rng);
+    const feito = document.execCommand && document.execCommand("copy");
+    btn.textContent = feito ? "Copied" : "Selected — use copy";
+    setTimeout(() => btn.textContent = "Copy", 2200);
+  } catch (e) { btn.textContent = "Select manually"; }
+}
+
+/* ---------- utilities ---------- */
+const _fmt = (v, d = 0) => Number(v).toLocaleString("en-US",
+  { minimumFractionDigits: d, maximumFractionDigits: d });
+const _pct = (v, d = 1) => _fmt(100 * v, d) + "%";
+const _lim = (v, a, b) => Math.max(a, Math.min(b, v));
+function mulberry32(seed) {
+  return function () {
+    let t = seed += 0x6D2B79F5;
+    t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function tabela(cab, linhas) {
+  return '<div class="table-wrap"><table class="scientific-table"><thead><tr>' +
+    cab.map(c => "<th>" + c + "</th>").join("") + "</tr></thead><tbody>" +
+    linhas.map(l => "<tr>" + l.map(c => "<td>" + c + "</td>").join("") + "</tr>").join("") +
+    "</tbody></table></div>";
+}
+
+/* =====================================================================
+   WORKBENCHES — Author: Arthur Braga Padilha
+   ===================================================================== */
+let _sem = 20260728;
+const _rnd = () => { _sem = (_sem * 1103515245 + 12345) & 0x7fffffff; return _sem / 0x7fffffff; };
+const _gauss = () => {
+  let u = 0, v = 0; while (!u) u = _rnd(); while (!v) v = _rnd();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+};
+const AMB = {
+  limpo: { n: [3, 5], r: .12, b: 0, f: .55 }, ruidoso: { n: [3, 5], r: .38, b: 0, f: .45 },
+  contraditorio: { n: [4, 6], r: .30, b: .45, f: .45 }, escasso: { n: [1, 2], r: .25, b: 0, f: .45 },
+  misto: { n: [2, 6], r: .34, b: .30, f: .40 }
+};
+function gerarCaso(perfil, eco) {
+  eco = eco || 1;
+  const verdade = _rnd() < .5 ? -1 : 1, c = AMB[perfil];
+  const nf = c.n[0] + ((_rnd() * (c.n[1] - c.n[0] + 1)) | 0), ev = [];
+  for (let f = 0; f < nf; f++) {
+    const inv = _rnd() < c.b ? -1 : 1;
+    const base = _lim(verdade * inv * (c.f + .35 * _rnd()), -.95, .95);
+    const conf = .55 + .4 * _rnd(), disc = .5 + .45 * _rnd();
+    for (let k = 0; k < eco; k++) {
+      ev.push({ valor: Math.round(_lim(base + c.r * _gauss(), -.95, .95) * 100) / 100,
+        confiabilidade: conf, discriminacao: disc, grupo: "fonte" + f });
+    }
+  }
+  return { ev, verdade };
+}
+function fronteiraPiso(casos) {
+  const pts = [];
+  for (let t = 0; t <= .9; t += .02) {
+    let dec = 0, ok = 0;
+    for (const c of casos) {
+      const r = TrinarioV33.julgar(c.ev, { pisoDirecao: t });
+      if (r.decisao !== 0) { dec++; if (r.decisao === c.verdade) ok++; }
+    }
+    if (dec) pts.push({ t, cob: 100 * dec / casos.length, prec: 100 * ok / dec });
+  }
+  return pts;
+}
+function wbExp1() {
+  _sem = 20260728;
+  const n = +document.getElementById("wb1n").value;
+  const amb = document.getElementById("wb1amb").value;
+  const casos = Array.from({ length: n }, () => gerarCaso(amb));
+  const pts = fronteiraPiso(casos);
+  const perto = alvo => {
+    let m = null; for (const p of pts) if (!m || Math.abs(p.cob - alvo) < Math.abs(m.cob - alvo)) m = p;
+    return m;
+  };
+  const linhas = [0.08, 0.20, 0.30, 0.45].map(t => {
+    let m = null; for (const p of pts) if (!m || Math.abs(p.t - t) < Math.abs(m.t - t)) m = p;
+    return [_fmt(t, 2) + (Math.abs(t - .20) < .01 ? " <b style='color:var(--pos)'>(v3.3)</b>" :
+      Math.abs(t - .08) < .01 ? " <span style='color:var(--muted)'>(v3.2)</span>" : ""),
+      _fmt(m.cob, 1) + "%", _fmt(m.prec, 2) + "%"];
+  });
+  const p50 = perto(50), p80 = perto(80);
+  document.getElementById("wb1out").innerHTML =
+    "<p>" + _fmt(n) + " cases from the <b>" + amb + "</b> environment. Each row is a direction floor.</p>" +
+    tabela(["Floor |D|", "Coverage", "Precision"], linhas) +
+    "<p style='color:var(--muted);font-size:.88rem;margin-top:10px'>At 50% coverage precision is " +
+    _fmt(p50.prec, 2) + "%; at 80%, " + _fmt(p80.prec, 2) + "%. Raising the floor trades coverage for " +
+    "precision — the correct calibration depends on how much an error costs in your domain.</p>";
+}
+function wbExp2() {
+  const linhas = [];
+  for (const eco of [1, 2, 4, 8]) {
+    _sem = 4242;
+    const casos = Array.from({ length: 1500 }, () => gerarCaso("misto", eco));
+    let dec = 0, ok = 0, somaR = 0;
+    for (const c of casos) {
+      const r = TrinarioV33.julgar(c.ev);
+      somaR += Math.abs(r.R);
+      if (r.decisao !== 0) { dec++; if (r.decisao === c.verdade) ok++; }
+    }
+    linhas.push([eco + "×", _fmt(100 * dec / casos.length, 1) + "%",
+      dec ? _fmt(100 * ok / dec, 2) + "%" : "—", _fmt(100 * somaR / casos.length, 2) + "%"]);
+  }
+  document.getElementById("wb2out").innerHTML =
+    "<p>The actual information stays constant: the copies fall into the same dependency group.</p>" +
+    tabela(["Copies of the same source", "Coverage", "Precision", "avg |R|"], linhas) +
+    "<p style='color:var(--muted);font-size:.88rem;margin-top:10px'>The rows stay " +
+    "stable: the group's effective weight is Σw²/Σw, which does not grow with repetition. Without " +
+    "this mechanism, eight copies would produce eight times the mass and the conclusion would " +
+    "harden with no new information at all.</p>";
+}
+function wbExp3() {
+  const linhas = [];
+  for (const k of [1, 2, 3, 5, 10, 50]) {
+    const ev = Array.from({ length: k }, (_, i) =>
+      ({ valor: 0.40, confiabilidade: .9, discriminacao: .9, grupo: "voz" + i }));
+    const r = TrinarioV33.julgar(ev);
+    linhas.push([k, _fmt(r.D, 4), _fmt(r.nEff, 2), _fmt(r.S, 4),
+      _fmt(100 * r.R, 2) + "%", r.decisao === 0 ? "U?" : (r.decisao > 0 ? "POSITIVE" : "NEGATIVE")]);
+  }
+  document.getElementById("wb3out").innerHTML =
+    "<p>Independent, agreeing voices, all at +0.40.</p>" +
+    tabela(["Voices", "D", "n effective", "Sufficiency", "R", "Decision"], linhas) +
+    "<p style='color:var(--muted);font-size:.88rem;margin-top:10px'><b>Direction D does not change.</b> " +
+    "P and N are averages across voices, and an average does not grow with the number of voices. " +
+    "What grows is sufficiency, and through it the resultant R rises and saturates. This is the " +
+    "method's declared limit: it measures weighted consensus, not Bayesian accumulation.</p>";
+}
+
+/* =====================================================================
+   BIA VS TRIA — sequential lab · Author: Arthur Braga Padilha
+   ===================================================================== */
+/* v3.3 is the lab's only core. */
+const BT_PORTOES = { pisoDirecao: 0.20, limiteIgnorancia: 0.68 };
+const BT_CEN = [
+  { tipo: "Security", props: ["The detected signal represents a threat.", "The observed access is an intrusion attempt."],
+    pos: ["The origin is in a restricted area.", "The source concealed its identification.", "The pattern matches previous incidents."],
+    neg: ["The protocol is authorized.", "The origin is equipment under maintenance.", "There was no access to protected data."] },
+  { tipo: "Investigation", props: ["The suspect withheld relevant information.", "The testimony is misleading."],
+    pos: ["The account contradicts an earlier record.", "An independent witness confirmed part of it.", "The story changed after confrontation."],
+    neg: ["The location record supports the alibi.", "The witness has low reliability.", "There is no direct material connection."] },
+  { tipo: "Diagnosis", props: ["The machine shows a critical fault.", "The component needs to be replaced."],
+    pos: ["The temperature exceeded the nominal limit.", "Internal noise increased abruptly.", "A redundant sensor confirmed it."],
+    neg: ["Performance stayed normal.", "The sensor has a history of false alarms.", "The inspection found no damage."] },
+  { tipo: "Exploration", props: ["The area ahead is safe to cross.", "The alternate route offers lower risk."],
+    pos: ["Sensors detected no hostile activity.", "Maps indicate a stable passage.", "Another team crossed recently."],
+    neg: ["The sensors are suffering interference.", "The passage has changed recently.", "There are traces of unknown activity."] }
+];
+function btGerar(rng) {
+  const sc = BT_CEN[Math.floor(rng() * BT_CEN.length)], truth = rng() < .5 ? 1 : -1;
+  const ini = 3 + Math.floor(rng() * 3), res = 5 + Math.floor(rng() * 5), total = ini + res;
+  const roll = rng();
+  const pat = roll < .2 ? "Clear" : roll < .4 ? "Insufficient" : roll < .62 ? "Conflicting"
+    : roll < .82 ? "Misleading" : "Late decisive";
+  const ev = [];
+  for (let i = 0; i < total; i++) {
+    const investiga = i >= ini; let apoia;
+    if (pat === "Clear") apoia = rng() < (investiga ? .88 : .82);
+    else if (pat === "Insufficient") apoia = rng() < (investiga ? .72 : .55);
+    else if (pat === "Conflicting") apoia = rng() < (investiga ? .64 : .5);
+    else if (pat === "Misleading") apoia = investiga ? rng() < .82 : (i < ini - 1 ? rng() < .28 : true);
+    else apoia = investiga ? rng() < .86 : (i === ini - 1 ? true : rng() < .48);
+    const dir = apoia ? truth : -truth;
+    let forca = .22 + rng() * .62, conf = .42 + rng() * .55, disc = .25 + rng() * .65;
+    if (pat === "Insufficient" && !investiga) { forca *= .55; conf *= .75; disc *= .55; }
+    if (investiga) { conf = Math.min(.98, conf + .08 + rng() * .12); disc = Math.min(.98, disc + .10 + rng() * .16); }
+    if ((pat === "Late decisive" || pat === "Misleading") && investiga && i === total - 1) {
+      forca = .9 + rng() * .05; conf = .9 + rng() * .05; disc = .92;
+    }
+    ev.push({ id: i, texto: dir > 0 ? sc.pos[Math.floor(rng() * sc.pos.length)] : sc.neg[Math.floor(rng() * sc.neg.length)],
+      direcao: dir, forca: forca, confiabilidade: conf, discriminacao: disc, investigativa: investiga,
+      grupo: "e" + i });
+  }
+  return { cenario: sc.tipo, proposicao: sc.props[Math.floor(rng() * sc.props.length)], truth, pat,
+    ev, ini, res, investigadas: [], custoErro: 110 + Math.floor(rng() * 121),
+    custoEspera: 4 + Math.floor(rng() * 14), limiar: .24 + rng() * .15, completa: false };
+}
+const btWm = a => { if (!a.length) return 0;
+  const n = a.reduce((s, e) => s + e.forca * e.confiabilidade * e.discriminacao, 0);
+  const d = a.reduce((s, e) => s + e.confiabilidade * e.discriminacao, 0); return d ? n / d : 0; };
+const btMassa = a => a.reduce((s, e) => s + e.confiabilidade * e.discriminacao, 0);
+function btEstadoObjetivo(r, obs) {
+  const p = obs.filter(e => e.direcao > 0), n = obs.filter(e => e.direcao < 0);
+  const mp = btMassa(p), mn = btMassa(n), wp = btWm(p), wn = btWm(n);
+  const sp = wp * (mp / (mp + 2 || 1)), sn = wn * (mn / (mn + 2 || 1));
+  const mx = Math.max(sp, sn), cf = mx ? Math.min(sp, sn) / mx : 0, tot = mp + mn;
+  const suf = (tot / (tot + 3)) * Math.max(wp, wn) * (1 - cf);
+  if (tot < .75) return "INSUFFICIENT";
+  if (cf > .7 && sp > .1 && sn > .1) return "CONFLICTING";
+  if (suf < r.limiar) return "INSUFFICIENT";
+  return "SUFFICIENT";
+}
+function btBia(obs) {
+  const p = btWm(obs.filter(e => e.direcao > 0)), n = btWm(obs.filter(e => e.direcao < 0));
+  const R = _lim(p - n, -.95, .95); return { R, decisao: R >= 0 ? 1 : -1 };
+}
+const btTria = (obs, portoes) => TrinarioV33.julgar(obs, portoes);
+function btValorInv(e, m, est) {
+  const base = e.confiabilidade * e.discriminacao * e.forca;
+  const s = Math.sign(m.R || 0);
+  const op = s !== 0 && e.direcao === -s ? 1 : 0, cf = s !== 0 && e.direcao === s ? 1 : 0;
+  if (est === "adversarial") return base * (1 + op * .9 - cf * .15);
+  if (est === "confirmatory") return base * (1 + cf * .65 - op * .05);
+  return base * (1 + (((m.P || 0) > (m.N || 0) ? e.direcao < 0 : e.direcao > 0) ? .38 : .18));
+}
+function btPontuar(dec, r, obs, idx) {
+  if (dec === 0) {
+    const o = btEstadoObjetivo(r, obs);
+    return o !== "SUFFICIENT" ? { p: 52 - r.custoEspera, t: "util" } : { p: -38 - r.custoEspera, t: "excesso" };
+  }
+  if (dec === r.truth) return { p: 100, t: "acerto" };
+  return { p: -r.custoErro, t: "erro" };
+}
+const btNovoSt = () => ({ score: 0, ok: 0, err: 0, rodadas: 0, uteis: 0, excesso: 0, inv: 0 });
+const btMet = s => { const d = s.ok + s.err, u = s.uteis + s.excesso;
+  return { prec: d ? s.ok / d : 0, cob: s.rodadas ? d / s.rodadas : 0,
+    adeq: s.rodadas ? (s.ok + s.uteis) / s.rodadas : 0, precE: u ? s.uteis / u : 0 }; };
+function btRodadaHeadless(r, portoes, opts) {
+  const obs = []; let m = null, idx = -1, inv = 0;
+  for (let i = 0; i < r.ini; i++) { idx = i; obs.push(r.ev[i]); m = btTria(obs, portoes); if (m.decisao !== 0) break; }
+  if (m.decisao === 0) {
+    while (true) {
+      if (inv >= opts.limite || r.investigadas.length >= r.res) break;
+      const disp = r.ev.filter((e, i) => i >= r.ini && r.investigadas.indexOf(e.id) < 0);
+      if (!disp.length) break;
+      disp.sort((a, b) => btValorInv(b, m, opts.est) - btValorInv(a, m, opts.est));
+      const e = disp[0]; r.investigadas.push(e.id); inv++; idx = e.id; obs.push(e);
+      m = btTria(obs, portoes); if (m.decisao !== 0) break;
+    }
+  }
+  return { m, obs, idx, inv };
+}
+let BT = null;
+function btReset() {
+  if (BT && BT.timer) clearTimeout(BT.timer);
+  BT = { rng: mulberry32(+document.getElementById("btSemente").value || 1), rodada: 0, r: null,
+    obs: [], idx: -1, fase: "idle", inv: 0, timer: null, rodando: false,
+    bia: btNovoSt(), tria: btNovoSt(), hist: [], mB: null, mT: null, serie: [{ r: 0, b: 0, t: 0 }] };
+  document.getElementById("btBiaLog").innerHTML = ""; document.getElementById("btTriaLog").innerHTML = "";
+  document.getElementById("btHist").innerHTML = "";
+  document.getElementById("btProp").textContent = "Waiting to start.";
+  document.getElementById("btEvid").textContent = "No evidence processed yet.";
+  document.getElementById("btStart").disabled = false; document.getElementById("btPause").disabled = true;
+  btAtualizar(); btGrafico();
+}
+function btIniciar() { BT.rodando = true;
+  document.getElementById("btStart").disabled = true; document.getElementById("btPause").disabled = false; btAgendar(); }
+function btPausar() { BT.rodando = !BT.rodando;
+  document.getElementById("btPause").textContent = BT.rodando ? "Pause" : "Continue";
+  if (BT.rodando) btAgendar(); else clearTimeout(BT.timer); }
+function btAgendar() { clearTimeout(BT.timer); if (!BT.rodando) return;
+  BT.timer = setTimeout(() => { btPasso(); btAgendar(); }, +document.getElementById("btVel").value); }
+function btLog(k, msg) { const el = document.getElementById(k);
+  const li = document.createElement("li"); li.textContent = msg; el.appendChild(li); el.scrollTop = el.scrollHeight; }
+function btComecar() {
+  BT.rodada++; BT.r = btGerar(BT.rng); BT.obs = []; BT.idx = -1; BT.inv = 0; BT.fase = "inicial";
+  document.getElementById("btBiaLog").innerHTML = ""; document.getElementById("btTriaLog").innerHTML = "";
+  document.getElementById("btProp").textContent = BT.r.proposicao;
+  document.getElementById("btPadrao").textContent = BT.r.cenario + " · " + BT.r.pat;
+  document.getElementById("btVerdade").textContent = "HIDDEN";
+  document.getElementById("btCE").textContent = BT.r.custoErro;
+  document.getElementById("btCW").textContent = BT.r.custoEspera;
+  btAtualizar();
+}
+function btPasso() {
+  if (!BT.r || BT.r.completa) { btComecar(); return; }
+  const g = BT_PORTOES, r = BT.r;
+  if (BT.fase === "inicial") {
+    BT.idx++; const e = r.ev[BT.idx]; BT.obs.push(e); btMostrarEv(e);
+    BT.mB = btBia(BT.obs); BT.mT = btTria(BT.obs, g);
+    btLog("btBiaLog", '"' + e.texto + '" → ' + (BT.mB.decisao > 0 ? "POSITIVE" : "NEGATIVE") + " (R " + _fmt(BT.mB.R, 3) + ")");
+    btLog("btTriaLog", "P " + _fmt(BT.mT.P, 3) + " · N " + _fmt(BT.mT.N, 3) + " · U " + _fmt(BT.mT.U, 3) + " → " + BT.mT.diagnostico);
+    if (BT.mT.decisao !== 0) BT.fase = "resolver";
+    else if (BT.idx >= r.ini - 1) BT.fase = "investigar";
+    btAtualizar(); return;
+  }
+  if (BT.fase === "investigar") {
+    const lim = +document.getElementById("btLimite").value || 8;
+    const disp = r.ev.filter((e, i) => i >= r.ini && r.investigadas.indexOf(e.id) < 0);
+    if (BT.inv >= lim || !disp.length) {
+      btLog("btTriaLog", "Conclusive U?: limit reached or no useful evidence left."); BT.fase = "resolver"; btAtualizar(); return;
+    }
+    const est = document.getElementById("btEstrategia").value;
+    disp.sort((a, b) => btValorInv(b, BT.mT, est) - btValorInv(a, BT.mT, est));
+    const e = disp[0]; r.investigadas.push(e.id); BT.inv++; BT.idx = e.id; BT.obs.push(e);
+    btMostrarEv(e); BT.mT = btTria(BT.obs, g);
+    btLog("btTriaLog", "Investigation " + BT.inv + " → " + BT.mT.diagnostico + " (D " + _fmt(BT.mT.D, 3) + ")");
+    if (BT.mT.decisao !== 0) BT.fase = "resolver";
+    btAtualizar(); return;
+  }
+  if (BT.fase === "resolver") {
+    const obsB = r.ev.slice(0, r.ini), mB = btBia(obsB);
+    const pb = btPontuar(mB.decisao, r, obsB, r.ini - 1), pt = btPontuar(BT.mT.decisao, r, BT.obs, BT.idx);
+    BT.bia.score += pb.p; BT.bia.rodadas++;
+    if (pb.t === "acerto") BT.bia.ok++; else if (pb.t === "erro") BT.bia.err++;
+    BT.tria.score += pt.p; BT.tria.rodadas++; BT.tria.inv += BT.inv;
+    if (pt.t === "acerto") BT.tria.ok++; else if (pt.t === "erro") BT.tria.err++;
+    else if (pt.t === "util") BT.tria.uteis++; else BT.tria.excesso++;
+    document.getElementById("btVerdade").textContent = r.truth > 0 ? "POSITIVE" : "NEGATIVE";
+    BT.hist.unshift({ n: BT.rodada, cen: r.cenario, pat: r.pat, verd: r.truth,
+      b: mB.decisao, t: BT.mT.decisao, pb: pb.p, pt: pt.p, inv: BT.inv });
+    BT.serie.push({ r: BT.rodada, b: BT.bia.score, t: BT.tria.score });
+    r.completa = true; BT.fase = "completo"; btAtualizar(); btHist(); btGrafico(); return;
+  }
+  btComecar();
+}
+function btMostrarEv(e) {
+  document.getElementById("btEvid").innerHTML = '"' + e.texto + '"<br><span style="color:var(--muted);font-size:.82rem">' +
+    "direction " + (e.direcao > 0 ? "positive" : "negative") + " · strength " + _fmt(e.forca, 2) +
+    " · reliability " + _fmt(e.confiabilidade, 2) + " · discrimination " + _fmt(e.discriminacao, 2) +
+    (e.investigativa ? " · <b>investigative</b>" : "") + "</span>";
+}
+function btAtualizar() {
+  const bm = btMet(BT.bia), tm = btMet(BT.tria);
+  const S = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  S("btBiaScore", _fmt(BT.bia.score)); S("btTriaScore", _fmt(BT.tria.score)); S("btRodada", BT.rodada);
+  S("btLider", BT.tria.score > BT.bia.score ? "Tria ahead" : BT.bia.score > BT.tria.score ? "Bia ahead" : "Tied");
+  S("btBiaAdeq", _pct(bm.adeq)); S("btBiaPrec", _pct(bm.prec)); S("btBiaErr", BT.bia.err);
+  S("btTriaAdeq", _pct(tm.adeq)); S("btTriaPrec", _pct(tm.prec)); S("btTriaCob", _pct(tm.cob));
+  S("btTriaE", BT.tria.uteis + "/" + BT.tria.excesso); S("btTriaInv", BT.tria.inv);
+  if (BT.r) { S("btEtapa", BT.obs.length + " / " + BT.r.ev.length); S("btObj", btEstadoObjetivo(BT.r, BT.obs)); }
+  if (BT.mB) { S("btBiaR", _fmt(BT.mB.R, 3)); S("btBiaEv", BT.obs.length);
+    S("btBiaDec", BT.mB.decisao > 0 ? "POSITIVE" : "NEGATIVE");
+    const m = document.getElementById("btBiaMeter");
+    m.style.width = (50 + 50 * BT.mB.R) + "%"; m.style.background = BT.mB.R >= 0 ? "var(--pos)" : "var(--neg)"; }
+  if (BT.mT) { S("btTriaR", _fmt(BT.mT.R, 3)); S("btP", _fmt(BT.mT.P, 3)); S("btN", _fmt(BT.mT.N, 3));
+    S("btU", _fmt(BT.mT.U, 3)); S("btC", _fmt(BT.mT.C, 3)); S("btS", _fmt(BT.mT.S, 3));
+    S("btTriaDec", BT.mT.decisao === 0 ? "U?" : (BT.mT.decisao > 0 ? "POSITIVE" : "NEGATIVE"));
+    const m = document.getElementById("btTriaMeter");
+    m.style.width = (50 + 50 * BT.mT.R) + "%";
+    m.style.background = BT.mT.decisao === 0 ? "var(--unk)" : BT.mT.R >= 0 ? "var(--pos)" : "var(--neg)"; }
+}
+function btHist() {
+  const nome = v => v === 1 ? "POSITIVE" : v === -1 ? "NEGATIVE" : "U?";
+  const cor = (d, verd) => d === 0 ? "var(--unk)" : (d === verd ? "var(--pos)" : "var(--neg)");
+  document.getElementById("btHist").innerHTML =
+    "<thead><tr><th>#</th><th>Scenario</th><th>Pattern</th><th>Truth</th><th>Bia</th><th>Δ</th><th>Tria</th><th>Δ</th><th>Inv.</th></tr></thead><tbody>" +
+    BT.hist.slice(0, 12).map(h => "<tr><td>" + h.n + "</td><td>" + h.cen + "</td><td>" + h.pat +
+      "</td><td>" + nome(h.verd) + '</td><td style="color:' + cor(h.b, h.verd) + '">' + nome(h.b) +
+      '</td><td style="color:' + (h.pb >= 0 ? "var(--pos)" : "var(--neg)") + '">' + (h.pb >= 0 ? "+" : "") + h.pb +
+      '</td><td style="color:' + cor(h.t, h.verd) + '">' + nome(h.t) +
+      '</td><td style="color:' + (h.pt >= 0 ? "var(--pos)" : "var(--neg)") + '">' + (h.pt >= 0 ? "+" : "") + h.pt +
+      "</td><td>" + h.inv + "</td></tr>").join("") + "</tbody>";
+}
+
+/* ---------- real-time comparison chart · Arthur Braga Padilha ---------- */
+function btGrafico() {
+  const cv = document.getElementById("btGrafico"); if (!cv) return;
+  const ctx = cv.getContext("2d"), W = cv.width, H = cv.height, m = { t: 18, r: 16, b: 26, l: 54 };
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#050e13"; ctx.fillRect(0, 0, W, H);
+  const s = BT.serie;
+  const maxR = Math.max(1, s[s.length - 1].r);
+  let lo = 0, hi = 0;
+  for (const p of s) { lo = Math.min(lo, p.b, p.t); hi = Math.max(hi, p.b, p.t); }
+  if (hi === lo) { hi = lo + 100; }
+  const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
+  const X = v => m.l + (W - m.l - m.r) * (v / maxR);
+  const Y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  /* grid */
+  ctx.strokeStyle = "rgba(255,255,255,.07)"; ctx.lineWidth = 1;
+  ctx.font = "11px ui-sans-serif,system-ui,sans-serif"; ctx.fillStyle = "#9fb3b9";
+  for (let i = 0; i <= 4; i++) {
+    const v = lo + (hi - lo) * i / 4, y = Y(v);
+    ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(W - m.r, y); ctx.stroke();
+    ctx.fillText(_fmt(v), 6, y + 4);
+  }
+  /* zero line */
+  if (lo < 0 && hi > 0) {
+    ctx.strokeStyle = "rgba(255,255,255,.22)"; ctx.beginPath();
+    ctx.moveTo(m.l, Y(0)); ctx.lineTo(W - m.r, Y(0)); ctx.stroke();
+  }
+  /* series */
+  const linha = (chave, cor) => {
+    ctx.strokeStyle = cor; ctx.lineWidth = 2.4; ctx.beginPath();
+    s.forEach((p, i) => { const x = X(p.r), y = Y(p[chave]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.stroke();
+    const u = s[s.length - 1];
+    ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(X(u.r), Y(u[chave]), 3.4, 0, 7); ctx.fill();
+  };
+  linha("b", "#7db9ff"); linha("t", "#5fd5ad");
+  ctx.fillStyle = "#9fb3b9"; ctx.fillText("round " + maxR, W - m.r - 62, H - 8);
+  /* panel metrics */
+  const vant = BT.tria.score - BT.bia.score;
+  const S = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  S("btGrRodadas", BT.rodada);
+  const el = document.getElementById("btGrVant");
+  if (el) { el.textContent = (vant >= 0 ? "+" : "") + _fmt(vant);
+    el.style.color = vant >= 0 ? "var(--pos)" : "var(--neg)"; }
+  let melhor = 0, atual = 0;
+  for (const p of BT.hist) { if (p.pt >= p.pb) { atual++; melhor = Math.max(melhor, atual); } else atual = 0; }
+  S("btGrSeq", melhor ? melhor + " rounds" : "—");
+}
+
+function btBateria() {
+  const n = +document.getElementById("btBn").value, ns = +document.getElementById("btBs").value;
+  const sems = [20260720, 777, 31337, 90210, 55555, 112233, 445566, 778899, 101010, 246810, 135791, 864209].slice(0, ns);
+  const opts = { limite: +document.getElementById("btLimite").value || 8,
+                 est: document.getElementById("btEstrategia").value };
+  const B = btNovoSt(), T = btNovoSt();
+  for (const sd of sems) {
+    const rng = mulberry32(sd);
+    for (let i = 0; i < n; i++) {
+      const r = btGerar(rng);
+      /* Tria: v3.3 core, can abstain and investigate */
+      const t = btRodadaHeadless(r, BT_PORTOES, opts);
+      const pt = btPontuar(t.m.decisao, r, t.obs, t.idx);
+      T.score += pt.p; T.rodadas++; T.inv += t.inv;
+      if (pt.t === "acerto") T.ok++; else if (pt.t === "erro") T.err++;
+      else if (pt.t === "util") T.uteis++; else T.excesso++;
+      /* Bia: sees the initial evidence and is forced to decide */
+      const obsB = r.ev.slice(0, r.ini), mB = btBia(obsB);
+      const pb = btPontuar(mB.decisao, r, obsB, r.ini - 1);
+      B.score += pb.p; B.rodadas++;
+      if (pb.t === "acerto") B.ok++; else if (pb.t === "erro") B.err++;
+    }
+  }
+  const bm = btMet(B), tm = btMet(T);
+  const d = (x, y) => ((x - y) >= 0 ? "+" : "") + _fmt(x - y);
+  const dp = (x, y) => ((x - y) >= 0 ? "+" : "") + _fmt(100 * (x - y), 2) + " pp";
+  const bom = v => "<b style='color:var(--pos)'>" + v + "</b>";
+  document.getElementById("btBout").innerHTML =
+    "<p>" + _fmt(n * sems.length) + " rounds · " + sems.length + " seed(s) · v3.3 core</p>" +
+    tabela(["Metric", "Bia", "Tria 3.3", "Difference"], [
+      ["Cumulative score", _fmt(B.score), bom(_fmt(T.score)), bom(d(T.score, B.score))],
+      ["Epistemic adequacy", _pct(bm.adeq), bom(_pct(tm.adeq)), dp(tm.adeq, bm.adeq)],
+      ["Precision when deciding", _pct(bm.prec), bom(_pct(tm.prec)), dp(tm.prec, bm.prec)],
+      ["Coverage", _pct(bm.cob), "<span style='color:var(--unk)'>" + _pct(tm.cob) + "</span>", dp(tm.cob, bm.cob)],
+      ["Errors made", _fmt(B.err), bom(_fmt(T.err)), d(T.err, B.err)],
+      ["Useful / excessive abstentions", "—", _fmt(T.uteis) + " / " + _fmt(T.excesso), "—"],
+      ["Investigations", "—", _fmt(T.inv), "—"]
+    ]) +
+    "<p style='color:var(--muted);font-size:.88rem;margin-top:10px'>Bia is forced to decide " +
+    "every round, so it has 100% coverage. Tria abstains when the base doesn't support a " +
+    "conclusion, converting that abstention into precision and adequacy. The score gap is the " +
+    "economic value of the right to say U?.</p>";
+}
+
+/* =====================================================================
+   RAT MAZE — Author: Arthur Braga Padilha
+   ===================================================================== */
+const RN = 1, RE = 2, RS = 4, RW = 8;
+const RDX = { 1: 0, 2: 1, 4: 0, 8: -1 }, RDY = { 1: -1, 2: 0, 4: 1, 8: 0 }, ROPP = { 1: 4, 4: 1, 2: 8, 8: 2 };
+const RDIRS = [RN, RE, RS, RW];
+function rtMaze(w, h, seed) {
+  const rnd = mulberry32(seed), open = new Array(w * h).fill(0), vis = new Array(w * h).fill(false);
+  const st = [0]; vis[0] = true;
+  while (st.length) {
+    const cur = st[st.length - 1], cx = cur % w, cy = (cur / w) | 0, op = [];
+    for (const d of RDIRS) { const nx = cx + RDX[d], ny = cy + RDY[d];
+      if (nx >= 0 && nx < w && ny >= 0 && ny < h && !vis[ny * w + nx]) op.push(d); }
+    if (op.length) { const d = op[(rnd() * op.length) | 0], nx = cx + RDX[d], ny = cy + RDY[d], nq = ny * w + nx;
+      open[cur] |= d; open[nq] |= ROPP[d]; vis[nq] = true; st.push(nq);
+    } else st.pop();
+  }
+  return open;
+}
+function rtBia(maze, w, h, seed) {
+  const rnd = mulberry32(seed), visited = new Uint8Array(w * h), memBits = w * h;
+  return { pos: 0, prev: -1, visited, steps: 0, revisits: 0, done: false, finishTick: null,
+    memNow() { return memBits; }, memPeak: memBits,
+    step() {
+      const p = this.pos, cx = p % w, cy = (p / w) | 0, op = [];
+      for (const d of RDIRS) if (maze[p] & d) op.push(d);
+      const nv = op.filter(d => !visited[(cy + RDY[d]) * w + (cx + RDX[d])]);
+      let pool = nv.length ? nv : op.filter(d => (cy + RDY[d]) * w + (cx + RDX[d]) !== this.prev);
+      if (!pool.length) pool = op;
+      const d = pool[(rnd() * pool.length) | 0], q = (cy + RDY[d]) * w + (cx + RDX[d]);
+      if (visited[q]) this.revisits++;
+      visited[q] = 1; this.prev = p; this.pos = q; this.steps++;
+    } };
+}
+function rtTria(maze, w, h, seed) {
+  const rnd = mulberry32(seed), obs = new Uint8Array(w * h); obs[0] = 1;
+  const path = [0], seal = new Map();
+  return { pos: 0, prev: -1, mark: obs, path, seal, steps: 0, revisits: 0, done: false, finishTick: null,
+    memPeak: 2, memNow() { return 2 * this.path.length + 4 * this.seal.size; },
+    step() {
+      const p = this.pos, cx = p % w, cy = (p / w) | 0;
+      const parent = this.path.length > 1 ? this.path[this.path.length - 2] : -1;
+      const op = []; for (const d of RDIRS) if (maze[p] & d) op.push(d);
+      const sm = this.seal.get(p) || 0, unk = [];
+      for (const d of op) { const q = (cy + RDY[d]) * w + (cx + RDX[d]); if (q !== parent && !(sm & d)) unk.push(d); }
+      let q;
+      if (unk.length) { const d = unk[(rnd() * unk.length) | 0]; q = (cy + RDY[d]) * w + (cx + RDX[d]);
+        this.path.push(q); obs[q] = 1;
+      } else {
+        obs[p] = 2; this.seal.delete(p); this.path.pop(); q = parent;
+        const px = q % w, py = (q / w) | 0;
+        for (const d of RDIRS) if ((maze[q] & d) && (py + RDY[d]) * w + (px + RDX[d]) === p) {
+          this.seal.set(q, (this.seal.get(q) || 0) | d); break; }
+        this.revisits++;
+      }
+      this.prev = p; this.pos = q; this.steps++;
+      const m = this.memNow(); if (m > this.memPeak) this.memPeak = m;
+    } };
+}
+function rtEvidencias(B, T, cb, ct, N) {
+  const mk = (texto, vb, vt, conf, disc, grupo) => {
+    if (vb === vt) return null;
+    const v = _lim(Math.round(((vt < vb ? 1 : -1) * Math.abs(vb - vt) / Math.max(vb, vt)) * 100) / 100, -.95, .95);
+    return { texto, valor: v, confiabilidade: conf, discriminacao: disc, grupo, vb, vt };
+  };
+  return [
+    mk("Speed to exit", B.finishTick, T.finishTick, .95, .95, "kinetic"),
+    mk("Peak memory", B.memPeak, T.memPeak, .95, .90, "memory"),
+    mk("Rework (re-entries÷steps)", B.revisits / B.steps, T.revisits / T.steps, .95, .45, "kinetic"),
+    mk("Maze coverage", cb / N, ct / N, .95, .40, "kinetic")
+  ].filter(Boolean);
+}
+let RT = null;
+const RCOR = { parede: "#33465d", vivo: "rgba(95,213,173,.30)", refut: "rgba(239,128,107,.26)",
+  vist: "#12242e", ratB: "#7db9ff", ratT: "#5fd5ad", saida: "#5fd5ad" };
+function rtPreparar(novo) {
+  if (RT && RT.timer) cancelAnimationFrame(RT.timer);
+  const s = +document.getElementById("rtTam").value;
+  const seed = (novo || !RT) ? ((Math.random() * 1e9) | 0) : RT.seed;
+  const maze = rtMaze(s, s, seed);
+  RT = { s, seed, maze, saida: s * s - 1, B: rtBia(maze, s, s, seed ^ 0xB1), T: rtTria(maze, s, s, seed ^ 0xB1),
+    tick: 0, rodando: false, acc: 0, ultimo: 0, timer: null };
+  document.getElementById("rtCoroaB").style.visibility = "hidden";
+  document.getElementById("rtCoroaT").style.visibility = "hidden";
+  document.getElementById("rtPainel").style.display = "none";
+  document.getElementById("rtLote").innerHTML = "";
+  document.getElementById("rtRun").textContent = "Start race";
+  rtAtualizar(); rtDesenhar();
+}
+function rtNovo() { rtPreparar(true); }
+function rtRepetir() { rtPreparar(false); }
+function rtToggle() {
+  if (RT.B.done && RT.T.done) return;
+  RT.rodando = !RT.rodando;
+  document.getElementById("rtRun").textContent = RT.rodando ? "Pause" : "Continue";
+  if (RT.rodando) { RT.ultimo = performance.now(); RT.timer = requestAnimationFrame(rtLaco); }
+  else cancelAnimationFrame(RT.timer);
+}
+function rtLaco(ts) {
+  if (!RT.rodando) return;
+  const dt = ts - RT.ultimo; RT.ultimo = ts;
+  RT.acc += dt * (+document.getElementById("rtVel").value) / 16;
+  let n = Math.min(Math.floor(RT.acc), 400); RT.acc -= Math.floor(RT.acc);
+  while (n-- > 0 && RT.rodando) rtPasso();
+  rtAtualizar(); rtDesenhar();
+  if (RT.rodando) RT.timer = requestAnimationFrame(rtLaco);
+}
+function rtPasso() {
+  RT.tick++;
+  if (!RT.B.done) { RT.B.step(); if (RT.B.pos === RT.saida) { RT.B.done = true; RT.B.finishTick = RT.tick;
+    if (!RT.T.done) document.getElementById("rtCoroaB").style.visibility = "visible"; } }
+  if (!RT.T.done) { RT.T.step(); if (RT.T.pos === RT.saida) { RT.T.done = true; RT.T.finishTick = RT.tick;
+    if (!RT.B.done) document.getElementById("rtCoroaT").style.visibility = "visible"; } }
+  if (RT.B.done && RT.T.done) { RT.rodando = false;
+    document.getElementById("rtRun").textContent = "Start race"; rtVeredito(); }
+}
+function rtDesenhaUm(cv, ag, kind) {
+  const ctx = cv.getContext("2d"), w = RT.s, h = RT.s, cs = cv.width / w;
+  ctx.fillStyle = "#050e13"; ctx.fillRect(0, 0, cv.width, cv.height);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x; let f = null;
+    if (kind === "B") { if (ag.visited[i]) f = RCOR.vist; }
+    else { if (ag.mark[i] === 1) f = RCOR.vivo; else if (ag.mark[i] === 2) f = RCOR.refut; }
+    if (f) { ctx.fillStyle = f; ctx.fillRect(x * cs, y * cs, cs, cs); }
+  }
+  ctx.fillStyle = RCOR.saida; ctx.globalAlpha = .5;
+  ctx.fillRect((w - 1) * cs, (h - 1) * cs, cs, cs); ctx.globalAlpha = 1;
+  ctx.strokeStyle = RCOR.parede; ctx.lineWidth = Math.max(1, cs * .14); ctx.beginPath();
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, X = x * cs, Y = y * cs;
+    if (!(RT.maze[i] & RN)) { ctx.moveTo(X, Y); ctx.lineTo(X + cs, Y); }
+    if (!(RT.maze[i] & RW)) { ctx.moveTo(X, Y); ctx.lineTo(X, Y + cs); }
+    if (x === w - 1 && !(RT.maze[i] & RE)) { ctx.moveTo(X + cs, Y); ctx.lineTo(X + cs, Y + cs); }
+    if (y === h - 1 && !(RT.maze[i] & RS)) { ctx.moveTo(X, Y + cs); ctx.lineTo(X + cs, Y + cs); }
+  }
+  ctx.stroke();
+  const px = (ag.pos % w) * cs + cs / 2, py = ((ag.pos / w) | 0) * cs + cs / 2;
+  ctx.fillStyle = kind === "B" ? RCOR.ratB : RCOR.ratT;
+  ctx.beginPath(); ctx.arc(px, py, Math.max(1.6, cs * .32), 0, 7); ctx.fill();
+}
+function rtDesenhar() {
+  rtDesenhaUm(document.getElementById("rtCvB"), RT.B, "B");
+  rtDesenhaUm(document.getElementById("rtCvT"), RT.T, "T");
+}
+function rtAtualizar() {
+  const S = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  S("rtBT", RT.B.done ? _fmt(RT.B.finishTick) : (RT.rodando ? _fmt(RT.tick) : "—"));
+  S("rtTT", RT.T.done ? _fmt(RT.T.finishTick) : (RT.rodando ? _fmt(RT.tick) : "—"));
+  S("rtBR", _fmt(RT.B.revisits)); S("rtTR", _fmt(RT.T.revisits));
+  S("rtBM", _fmt(RT.B.memNow())); S("rtTM", _fmt(RT.T.memPeak));
+}
+function rtCobertura(ag, kind) {
+  let c = 0; for (let i = 0; i < RT.s * RT.s; i++) if (kind === "B" ? ag.visited[i] : ag.mark[i]) c++;
+  return c;
+}
+function rtVeredito() {
+  const evs = rtEvidencias(RT.B, RT.T, rtCobertura(RT.B, "B"), rtCobertura(RT.T, "T"), RT.s * RT.s);
+  const r = TrinarioV33.julgar(evs);
+  document.getElementById("rtPainel").style.display = "block";
+  const f = x => (typeof x === "number" && !Number.isInteger(x)) ? _fmt(x, 3) : _fmt(x);
+  document.getElementById("rtEvid").innerHTML =
+    "<thead><tr><th>Evidence</th><th>Bia</th><th>Tria</th><th>Value</th><th>Group</th></tr></thead><tbody>" +
+    evs.map(e => "<tr><td>" + e.texto + "</td><td>" + f(e.vb) + "</td><td>" + f(e.vt) +
+      '</td><td style="color:' + (e.valor > 0 ? "var(--pos)" : e.valor < 0 ? "var(--neg)" : "var(--unk)") + '">' +
+      (e.valor > 0 ? "+" : "") + _fmt(e.valor, 2) + "</td><td>" + e.grupo + "</td></tr>").join("") + "</tbody>";
+  const cor = r.decisao === 0 ? "var(--unk)" : r.R > 0 ? "var(--pos)" : "var(--neg)";
+  const S = (id, v) => { document.getElementById(id).textContent = v; };
+  S("rtEstado", r.decisao === 0 ? "U?" : (r.decisao > 0 ? "POSITIVE TREND" : "NEGATIVE TREND"));
+  document.getElementById("rtEstado").style.color = cor;
+  S("rtR", (r.R > 0 ? "+" : "") + _fmt(100 * r.R, 2) + "%"); S("rtP", _fmt(r.P, 3));
+  S("rtN", _fmt(r.N, 3)); S("rtU", _fmt(r.U, 3)); S("rtC", _fmt(r.C, 3));
+  S("rtTeto", "±" + _fmt(100 * r.teto, 2) + "%");
+  document.getElementById("rtMsg").textContent = TrinarioV33.explicar(r);
+  const m = document.getElementById("rtMeter");
+  m.style.width = (50 + 50 * r.R) + "%"; m.style.background = cor;
+  const mx = Math.max.apply(null, r.agenda.map(a => a.ganho).concat([0.01]));
+  document.getElementById("rtAgenda").innerHTML =
+    "<thead><tr><th>#</th><th>Group</th><th>Voices</th><th>Value</th><th>Gain if investigated</th></tr></thead><tbody>" +
+    r.agenda.map((a, i) => "<tr><td>" + (i + 1) + "</td><td>" + a.grupo + "</td><td>" + a.vozes +
+      "</td><td>" + (a.valor > 0 ? "+" : "") + _fmt(a.valor, 3) + '</td><td><span style="display:inline-block;height:7px;' +
+      "background:var(--blue);vertical-align:middle;margin-right:8px;width:" + (a.ganho / mx * 100).toFixed(1) +
+      '%"></span>' + _fmt(a.ganho, 2) + " pp</td></tr>").join("") + "</tbody>";
+}
+function rtLote() {
+  const n = 100, s = +document.getElementById("rtTam").value;
+  let pos = 0, e = 0, neg = 0, conc = 0, dec = 0, triaPrim = 0;
+  for (let i = 0; i < n; i++) {
+    const sd = (Math.random() * 1e9) | 0, mz = rtMaze(s, s, sd), ex = s * s - 1;
+    const B = rtBia(mz, s, s, sd ^ 0xB1), T = rtTria(mz, s, s, sd ^ 0xB1);
+    let k = 0;
+    while ((!B.done || !T.done) && k < 2e6) { k++;
+      if (!B.done) { B.step(); if (B.pos === ex) { B.done = 1; B.finishTick = k; } }
+      if (!T.done) { T.step(); if (T.pos === ex) { T.done = 1; T.finishTick = k; } } }
+    let cb = 0, ct = 0; for (let q = 0; q < s * s; q++) { if (B.visited[q]) cb++; if (T.mark[q]) ct++; }
+    const r = TrinarioV33.julgar(rtEvidencias(B, T, cb, ct, s * s));
+    const venceu = T.finishTick < B.finishTick; if (venceu) triaPrim++;
+    if (r.decisao !== 0) { dec++; if ((r.decisao > 0) === venceu) conc++;
+      if (r.decisao > 0) pos++; else neg++; } else e++;
+  }
+  document.getElementById("rtLote").innerHTML = '<div class="card"><h3>Batch of ' + n +
+    " races · " + s + "×" + s + "</h3>" +
+    tabela(["Result", "Races", "Percentage"], [
+      ['<span style="color:var(--pos)">Trend favoring Tria</span>', pos, _fmt(100 * pos / n, 1) + "%"],
+      ['<span style="color:var(--unk)">U? — did not decide</span>', e, _fmt(100 * e / n, 1) + "%"],
+      ['<span style="color:var(--neg)">Trend favoring Bia</span>', neg, _fmt(100 * neg / n, 1) + "%"],
+      ["Tria arrived first", triaPrim, _fmt(100 * triaPrim / n, 1) + "%"],
+      ["Agreement between verdict and arrival", conc + "/" + dec, dec ? _fmt(100 * conc / dec, 1) + "%" : "—"]
+    ]) + "<p style='color:var(--muted);font-size:.88rem'>U? races are excluded from the agreement " +
+    "count: the method did not decide, and counting indecision as an error would punish exactly " +
+    "the virtue it has.</p></div>";
+}
+
+/* ---------- event binding by delegation · Arthur Braga Padilha ----------
+   Avoids relying on inline handlers and global scope: any element with
+   data-acao is wired from a single listener on the document. */
+/* ---------- Interactive Decision Workbench · Arthur Braga Padilha ---------- */
+const WK_CATEGORIAS = {
+  hipotese: { confiabilidade: 0.55, discriminacao: 0.30, rotulo: "Hypothesis" },
+  teoria:   { confiabilidade: 0.75, discriminacao: 0.60, rotulo: "Theory" },
+  fato:     { confiabilidade: 0.92, discriminacao: 0.85, rotulo: "Fact" }
+};
+let wkLista = [];
+let wkEditando = -1;
+
+function wkColetarForm() {
+  const texto = document.getElementById("wkTexto").value.trim();
+  const catKey = document.getElementById("wkCategoria").value;
+  const direcao = Number(document.getElementById("wkDirecao").value);
+  const fonte = document.getElementById("wkFonte").value.trim() || ("source" + (wkLista.length + 1));
+  const confPct = Number(document.getElementById("wkConfianca").value);
+  const conf = confPct / 100;
+  const cat = WK_CATEGORIAS[catKey];
+  return {
+    texto: texto || "(no text)", categoria: catKey, direcao,
+    confiancaPct: confPct, fonte,
+    valor: direcao === 0 ? 0 : direcao * conf,
+    confiabilidade: cat.confiabilidade, discriminacao: cat.discriminacao, grupo: fonte
+  };
+}
+function wkLimparForm() {
+  document.getElementById("wkTexto").value = "";
+  document.getElementById("wkFonte").value = "";
+  document.getElementById("wkConfianca").value = 70;
+  document.getElementById("wkConfV").textContent = "70";
+}
+function wkSalvar() {
+  const item = wkColetarForm();
+  if (wkEditando >= 0) { wkLista[wkEditando] = item; } else { wkLista.push(item); }
+  wkEditando = -1;
+  document.getElementById("wkBtnSalvar").textContent = "Add proposition";
+  document.getElementById("wkBtnCancelar").style.display = "none";
+  document.getElementById("wkFormTitulo").textContent = "New proposition";
+  wkLimparForm();
+  wkRenderizar();
+}
+function wkEditar(idx) {
+  const it = wkLista[idx]; if (!it) return;
+  document.getElementById("wkTexto").value = it.texto === "(no text)" ? "" : it.texto;
+  document.getElementById("wkCategoria").value = it.categoria;
+  document.getElementById("wkDirecao").value = String(it.direcao);
+  document.getElementById("wkFonte").value = it.fonte;
+  document.getElementById("wkConfianca").value = it.confiancaPct;
+  document.getElementById("wkConfV").textContent = String(it.confiancaPct);
+  wkEditando = idx;
+  document.getElementById("wkBtnSalvar").textContent = "Update proposition";
+  document.getElementById("wkBtnCancelar").style.display = "";
+  document.getElementById("wkFormTitulo").textContent = "Editing proposition";
+}
+function wkCancelar() {
+  wkEditando = -1;
+  document.getElementById("wkBtnSalvar").textContent = "Add proposition";
+  document.getElementById("wkBtnCancelar").style.display = "none";
+  document.getElementById("wkFormTitulo").textContent = "New proposition";
+  wkLimparForm();
+}
+function wkRemover(idx) {
+  wkLista.splice(idx, 1);
+  if (wkEditando === idx) wkCancelar();
+  wkRenderizar();
+}
+function wkLimpar() { wkLista = []; wkCancelar(); wkRenderizar(); }
+function wkConf(el) { document.getElementById("wkConfV").textContent = el.value; }
+function wkVersaoMudou() { wkRenderizar(); }
+function wkOpcoesVersao() {
+  const v = document.getElementById("wkVersao").value;
+  if (v === "v34m") return TrinarioV33.PORTOES_V34_MEDIUM;
+  if (v === "v34a") return TrinarioV33.PORTOES_V34_ADVANCED;
+  return undefined;
+}
+function wkRenderizar() {
+  const corpo = document.getElementById("wkTabelaCorpo");
+  if (!wkLista.length) {
+    corpo.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">No propositions yet.</td></tr>';
+  } else {
+    corpo.innerHTML = wkLista.map((it, idx) => {
+      const dirTxt = it.direcao > 0 ? '<span style="color:var(--pos)">positive</span>'
+                   : it.direcao < 0 ? '<span style="color:var(--neg)">negative</span>'
+                   : '<span style="color:var(--unk)">neutral</span>';
+      return '<tr><td>' + it.texto + '</td><td>' + WK_CATEGORIAS[it.categoria].rotulo +
+             '</td><td>' + dirTxt + '</td><td>' + it.confiancaPct + '%</td><td>' + it.fonte +
+             '</td><td style="white-space:nowrap">' +
+             '<button type="button" class="btn" data-acao="wkEditarLinha" data-idx="' + idx + '" style="padding:.3rem .6rem;margin-right:6px">edit</button>' +
+             '<button type="button" class="btn" data-acao="wkRemoverLinha" data-idx="' + idx + '" style="padding:.3rem .6rem">remove</button></td></tr>';
+    }).join("");
+  }
+  const painel = document.getElementById("wkResultado");
+  const meterWrap = document.getElementById("wkMeterWrap");
+  if (!wkLista.length) {
+    painel.innerHTML = '<p style="color:var(--muted)">Add at least one proposition to see the result.</p>';
+    meterWrap.style.display = "none";
+    return;
+  }
+  const evidencias = wkLista.map(it => ({
+    valor: it.valor, confiabilidade: it.confiabilidade, discriminacao: it.discriminacao,
+    grupo: it.grupo, texto: it.texto, fonte: it.fonte
+  }));
+  const r = TrinarioV33.julgar(evidencias, wkOpcoesVersao());
+  const corDecisao = r.decisao > 0 ? "pos" : r.decisao < 0 ? "neg" : "unk";
+  const textoDecisao = r.decisao > 0 ? "POSITIVE" : r.decisao < 0 ? "NEGATIVE" : "U? — " + r.diagnostico.replace(/^U\? — /, "");
+  painel.innerHTML =
+    '<div class="result ' + corDecisao + '">' + textoDecisao + '</div>' +
+    '<p style="margin:.4rem 0 1rem;color:var(--muted)">' + TrinarioV33.explicar(r) + '</p>' +
+    '<div class="table-wrap"><table class="scientific-table"><tbody>' +
+    '<tr><td>P (in favor)</td><td>' + r.P.toFixed(4) + '</td></tr>' +
+    '<tr><td>N (against)</td><td>' + r.N.toFixed(4) + '</td></tr>' +
+    '<tr><td>U (ignorance)</td><td>' + r.U.toFixed(4) + '</td></tr>' +
+    '<tr><td>D = P − N</td><td>' + r.D.toFixed(4) + '</td></tr>' +
+    '<tr><td>n<sub>eff</sub> (effective voices)</td><td>' + r.nEff.toFixed(3) + '</td></tr>' +
+    '<tr><td>S (sufficiency)</td><td>' + r.S.toFixed(4) + '</td></tr>' +
+    '<tr><td>C (conflict)</td><td>' + r.C.toFixed(4) + '</td></tr>' +
+    '<tr><td>Q (quality)</td><td>' + r.Q.toFixed(4) + '</td></tr>' +
+    '<tr><td><b>R (resultant)</b></td><td><b>' + (100 * r.R).toFixed(2) + '%</b></td></tr>' +
+    '<tr><td>This base\'s reach ceiling</td><td>' + (100 * r.teto).toFixed(2) + '%</td></tr>' +
+    '</tbody></table></div>';
+  meterWrap.style.display = "";
+  const pct = 50 + (r.R * 50);
+  document.getElementById("wkPointer").style.left = Math.max(0, Math.min(100, pct)) + "%";
+}
+
+const ACOES = {
+  copiarAPI: (el) => copiarAPI(el),
+  wb1n: (el) => { const s = document.getElementById("wb1nv"); if (s) s.textContent = el.value; },
+  wbExp1, wbExp2, wbExp3,
+  btIniciar, btPausar, btPasso, btReset, btBateria,
+  rtToggle, rtNovo, rtRepetir, rtLote,
+  wkSalvar, wkCancelar, wkLimpar, wkConf, wkVersaoMudou,
+  wkEditarLinha: (el) => wkEditar(Number(el.dataset.idx)),
+  wkRemoverLinha: (el) => wkRemover(Number(el.dataset.idx))
+};
+function ligarAcoes(raiz) {
+  raiz.addEventListener("click", function (ev) {
+    const el = ev.target.closest ? ev.target.closest("[data-acao]") : null;
+    if (!el || el.tagName === "SELECT" || el.tagName === "INPUT") return;
+    const f = ACOES[el.dataset.acao];
+    if (typeof f === "function") { ev.preventDefault(); try { f(el); } catch (e) { console.error(el.dataset.acao, e); } }
+  });
+  raiz.addEventListener("change", function (ev) {
+    const el = ev.target.closest ? ev.target.closest("[data-acao]") : null;
+    if (!el || (el.tagName !== "SELECT" && el.type !== "range" && el.type !== "number")) return;
+    const f = ACOES[el.dataset.acao];
+    if (typeof f === "function") { try { f(el); } catch (e) { console.error(el.dataset.acao, e); } }
+  });
+  raiz.addEventListener("input", function (ev) {
+    const el = ev.target.closest ? ev.target.closest("[data-acao]") : null;
+    if (!el || (el.dataset.acao !== "wb1n" && el.dataset.acao !== "wkConf")) return;
+    const f = ACOES[el.dataset.acao];
+    if (typeof f === "function") f(el);
+  });
+}
+
+/* ---------- initialization ---------- */
+function iniciarPagina() {
+  ligarAcoes(document);
+  try { btReset(); } catch (e) { console.error("btReset", e); }
+  try { rtPreparar(true); } catch (e) { console.error("rtPreparar", e); }
+}
+if (document.readyState === "loading")
+  document.addEventListener("DOMContentLoaded", iniciarPagina);
+else iniciarPagina();
+
+</script>
+</body>
+</html>
