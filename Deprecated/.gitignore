@@ -1,0 +1,8 @@
+Metodo-Trinario-GitHub-Pages.zip
+.DS_Store
+Thumbs.db
+*.tmp
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
